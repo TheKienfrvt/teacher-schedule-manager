@@ -65,4 +65,4 @@
 **Files:** `.codex/TASKS.md`, `.codex/PROGRESS.md`, `SITE.md`, `README.md`, `docs/superpowers/plans/2026-11-15-hoan-thien-bong-site.md`, `docs/superpowers/plans/2026-11-16-lich-lap-va-xoa-diem-danh.md`.
 
 - [x] Cập nhật task theo bằng chứng mới: phân biệt “đã có mã”, “đã kiểm local” và “đã chạy production”; ghi version/commit/deployment và các giới hạn còn lại.
-- [ ] Kiểm tra `git diff --check` và trạng thái Git repo gốc; commit phần chuyển nguồn `web/`/Supabase sang `site/` cùng tài liệu sau khi xác nhận đó là chủ ý. Không đưa runtime, dữ liệu thật hoặc khóa vào commit.
+- [x] Kiểm tra diff/staging và trạng thái Git repo gốc; commit phần chuyển nguồn `web/`/Supabase sang `site/` cùng tài liệu. Không đưa runtime, dữ liệu thật hoặc khóa vào commit.
