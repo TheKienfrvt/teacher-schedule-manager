@@ -1,9 +1,33 @@
 # PROGRESS — Nhật ký tiến độ
 
-**Cập nhật:** 11/11/2026 · **Giai đoạn hiện tại:** 1 — bản lịch chạy local đã review
-**Tình trạng sản phẩm:** T-01.1–T-01.7 đã nghiệm thu trong môi trường local; chưa phát hành. Giai đoạn 2–4 chưa triển khai thành chức năng hoàn chỉnh và đang chờ cổng duyệt phase 2.
+## Phát hành Site phiên bản 5 — 21/11/2026
+
+- Đã đồng bộ bản `site/` vào nguồn triển khai `.sites/bong/`, commit `ecdab34c0e5e438e4d26f2cc641159cc6949385b`. ChatGPT Sites phát hành phiên bản **5**, deployment `appgdep_6b0191a9f61c8191925e86e4a31308f2` báo `succeeded` tại https://bong.cocoa-ape-5096.chatgpt.site. Quyền truy cập vẫn là `custom`, có một người xem ngoài.
+- Bản phát hành có báo cáo học phí tháng, nhận/hoàn tiền, XLSX/PDF, tải sao lưu JSON, lịch học cố định theo thứ và xóa điểm danh từng em. `payments` và `weekly_rules` là hai bảng D1 mới; `sessions` có thêm khóa quy tắc lặp và ngày lặp.
+- Local trên đúng nguồn triển khai: 6/6 test nghiệp vụ qua, `npx tsc --noEmit` qua, build Sites qua. Migration 0002 áp dụng trên D1 local đang có 7 học sinh, 5 buổi, 7 dòng tham gia, 5 giao dịch và các số dòng này giữ nguyên. D1 local trống chạy lần lượt 0000–0002 thành công. Smoke báo cáo tháng, lịch lặp/xóa điểm danh và Chrome desktop/mobile 390px đều exit 0.
+- Đã tạo XLSX/PDF mẫu: bài test mở XLSX xác nhận ô tiền kiểu số và chữ tiếng Việt; bài test PDF xác nhận font Unicode và khổ A4. Khôi phục bản sao lưu mẫu vào D1 local riêng cho kết quả 1 học sinh, 1 buổi, phải thu 150.000đ và đã nhận 100.000đ. Chưa render được trang PDF để duyệt trực quan vì máy không có Poppler; Chrome headless chỉ chụp nền của trình xem PDF.
+- Sau phát hành, D1 production có đủ 8 bảng. Số dòng các bảng cũ không đổi so với ngay trước phát hành: `students` 4, `rate_history` 4, `sessions` 4, `session_students` 4, `fee_adjustments` 1, `audit_events` 15; hai bảng mới hiện 0 dòng. Bốn học sinh thuộc hai chủ dữ liệu (3/1). API không đăng nhập trả 401.
+- **Còn cần nghiệm thu trên URL thật bằng phiên ChatGPT:** mở trang Học phí, thêm/ngừng lịch cố định, ghi nhận/hoàn tiền, xóa điểm danh, tải XLSX/PDF và xác nhận dữ liệu còn sau tải lại ở hai tài khoản. Token đọc Site của công cụ không tạo phiên đăng nhập người dùng cho API riêng tư, nên các thao tác này mới được kiểm ở local. Chưa thử trên điện thoại vật lý hoặc với dữ liệu lớn.
+
+## Đổi hướng hosting — 15/11/2026
+
+**Kiểm tra production sau phát hành:** Người dùng chọn kết quả “Đăng nhập, thêm và tải lại đều được” cho tài khoản chủ Site. Đã đọc D1 production qua Sites và thấy 1 dòng trong bảng `students`, thuộc 1 chủ dữ liệu; không đọc/in nội dung hồ sơ. Theo yêu cầu, đã mời tài khoản ChatGPT thứ hai với quyền `viewer`; Sites xác nhận danh sách quyền đã có 1 người xem ngoài, chế độ truy cập vẫn là `custom` riêng tư. Đang chờ người được mời thử đăng nhập, thêm học sinh và tải lại; sau đó sẽ đối chiếu phân tách dữ liệu.
+
+Theo xác nhận tiếp theo, bản online chỉ dùng ChatGPT Sites (giao diện/API, D1 và đăng nhập ChatGPT), không tạo Supabase online. Đã phát hành **bản pilot riêng tư** tại https://bong-goc-day-hoc-20261115.cocoa-ape-5096.chatgpt.site (version 1, deployment `appgdep_6af928f7fce88191872826ebb6cbfa8e`, source commit `bca6bee6ac3168829804802352684c559b7c3043`). Nguồn Site ở `.sites/bong/` và ID nằm trong `.sites/bong/.openai/hosting.json`; thư mục này được giữ riêng khỏi Git repo gốc. Site dùng lại giao diện lịch/học sinh, thêm API và migration D1 cho bản pilot; bản Supabase local vẫn là nguồn đối chiếu nghiệp vụ. `npx tsc --noEmit`, build Vinext, migration D1 local, smoke API và Chrome desktop/mobile 390px đều qua. Kiểm tra smoke gồm 401 khi chưa đăng nhập, lịch nhóm, chốt riêng, giá snapshot, dạy bù, sửa chốt, điều chỉnh tiền. Native deployment báo `succeeded`, DB production có đủ 6 bảng; HTTP không đăng nhập trả 401 đúng với Site riêng tư. Mục tổng kết chưa review không có trong điều hướng của Site pilot. Nghiệm thu hai tài khoản và chia sẻ xem phần cập nhật phía trên.
+
+**Cập nhật:** 11/11/2026 · **Giai đoạn hiện tại:** 2 — thực học và tiền từng em đã review local
+**Tình trạng sản phẩm:** T-01.1–T-02.4 đã nghiệm thu trong môi trường local; 11/20 task giai đoạn 1–4. Chưa phát hành. Dừng trước giai đoạn 3 theo cổng duyệt đã thống nhất.
 
 **Kế hoạch 10/11/2026:** Đã đọc lại bộ tài liệu Markdown và lập [kế hoạch 15 phiên cho giai đoạn 1–4](../docs/superpowers/plans/2026-11-10-cac-phien-giai-doan-1-4.md). Người dùng đã đồng ý bắt đầu. Cổng duyệt sau từng phase vẫn áp dụng.
+
+## Review giai đoạn 2 — 11/11/2026
+
+- Thêm RPC `finalize_attendance` chốt từng em trong giao dịch: xác minh chủ sở hữu, trạng thái, giờ/phút, giá theo ngày hiệu lực ở Việt Nam hoặc giá riêng có lý do, làm tròn nửa VND lên bằng số nguyên và lưu snapshot. Dòng dự kiến vẫn 0đ. Không cho chốt lại dòng đã chốt, sửa/xóa lịch có dòng đã chốt, hoặc giáo viên khác thao tác.
+- Thêm `fee_adjustments` với RLS chỉ đọc theo chủ sở hữu và RPC ghi khoản có dấu, lý do, kỳ tháng và audit. Tiền gốc của dòng đã chốt không đổi; sửa tiền sau chốt bằng khoản điều chỉnh cộng/trừ để giữ lịch sử. Buổi nghỉ/hủy 0đ trừ khi giáo viên nhập phí đặc biệt. Chưa hỗ trợ sửa lại giờ/phút hoặc trạng thái của dòng đã chốt; cần cân nhắc trước khi dùng dữ liệu thật nếu giáo viên có thể nhập sai thông tin thực học.
+- Dạy bù liên kết với dòng nghỉ/hủy của **cùng học sinh**, một dòng gốc chỉ được liên kết một lần. UI trên lịch cho chốt từng em, áp dụng giờ/phút chung rồi sửa riêng, chọn buổi bù, xem giá/tiền và nhập điều chỉnh. Cache lịch được vô hiệu sau chốt.
+- SQL `npx supabase test db`: **101/101 qua** ở 10 file, gồm An 150.000đ/Bình nghỉ 0đ, Bình học bù, giá tương lai không đổi snapshot cũ, 100.001đ × 30 phút = 50.001đ, giờ qua nửa đêm, giá riêng thiếu lý do, dạy bù sai em/trùng và RLS A/B. Frontend `npm test`: **58/58 qua** ở 18 file; lint và build qua; smoke Auth/API nền qua.
+- `node scripts/smoke-local-phase2.mjs` và `--mobile-writes` đều **exit 0** với Chrome/Supabase local: chốt An/Bình riêng, dạy bù cho Bình, điều chỉnh −10.000đ cho An còn 140.000đ, kiểm tra snapshot và kỳ điều chỉnh bằng API. Tài khoản thử được dọn. Viewport mobile 390px không tràn ngang; đã xem [form mobile](../docs/previews/phase2-attendance-form-mobile.png) và [dòng đã chốt](../docs/previews/phase2-attendance-mobile.png).
+- Giới hạn: chưa thử trên điện thoại vật lý, dữ liệu lớn, hoặc môi trường phát hành. Chưa làm thanh toán/báo cáo tháng (giai đoạn 3) và xuất file/backup (giai đoạn 4). Đã áp dụng hai migration mới lên Supabase local; chưa thử `db reset` từ database trống trong phiên này.
 
 ## Bổ sung lịch tháng/tuần — 11/11/2026
 
@@ -81,7 +105,7 @@ Các tài liệu đã phản ánh bốn điểm người dùng chú thích: **ch
 
 ## Đang chờ/chưa làm
 
-- Giai đoạn 2–4 chờ người dùng đồng ý tiếp tục sau review giai đoạn 1; giai đoạn 5 (phát hành) chưa được giao. Chưa có bản xuất file hay triển khai.
+- Giai đoạn 3–4 chờ cổng duyệt sau review giai đoạn 2; giai đoạn 5 (phát hành) chưa được giao. Chưa có bản xuất file hay triển khai.
 
 ## Hoàn thành — T-01.1
 
@@ -103,9 +127,9 @@ Các tài liệu đã phản ánh bốn điểm người dùng chú thích: **ch
 | Mục | Trạng thái | Hướng xử lý |
 |---|---|---|
 | Gói hosting/database miễn phí | Quota và điều khoản có thể thay đổi. | Kiểm tra lại tài liệu chính thức trước khi triển khai và dùng dữ liệu thật. |
-| Chưa có backup dữ liệu thật | Chưa có dữ liệu thật nên chưa có bản sao lưu. | Làm T-04.4 và thử khôi phục trước khi nhập dữ liệu thật. |
+| Chưa có backup production định kỳ | Có nút tải JSON và đã thử khôi phục local; chưa vận hành sao lưu production định kỳ. | Thiết lập lịch sao lưu/khôi phục theo nhu cầu vận hành. |
 
 ## Bước tiếp theo
 
-1. Chờ người dùng duyệt giai đoạn 2; khi được đồng ý, bắt đầu phiên 2.1 về xác nhận thực học và tiền từng em.
-2. Trước khi dùng dữ liệu thật hoặc phát hành, thử dữ liệu lớn, phân trang/truy vấn, HTTPS/CSP và backup/khôi phục theo các task tương ứng.
+1. Nghiệm thu v5 trên URL thật bằng phiên ChatGPT của chủ Site và người xem được mời: Học phí, lịch cố định, xóa điểm danh, xuất file và tải lại dữ liệu.
+2. Duyệt trực quan PDF và thử trên điện thoại vật lý; khi có dữ liệu lớn, đo truy vấn và phân trang nếu cần.

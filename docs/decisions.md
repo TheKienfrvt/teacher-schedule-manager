@@ -1,5 +1,13 @@
 # Quyết định nghiệp vụ
 
+## 16/11/2026 — Lịch lặp và xóa điểm danh bấm nhầm
+
+Người dùng duyệt lịch học cố định theo từng thứ cho mỗi học sinh, có thể chọn nhiều thứ cùng giờ trong một lần nhập, và ngừng lịch từ hồ sơ học sinh. Buổi tự tạo là lịch dự kiến 0đ, chỉ tính tiền sau khi chốt đã học. Xóa điểm danh chỉ hoàn tác kết quả của đúng học sinh bị bấm nhầm; buổi học và kết quả của học sinh khác được giữ lại. Thiết kế chi tiết: [lịch lặp và xóa điểm danh](superpowers/specs/2026-11-16-lich-lap-va-xoa-diem-danh-design.md).
+
+## 11/11/2026 — Cổng duyệt giai đoạn 2
+
+Người dùng yêu cầu tiếp tục giai đoạn 2 sau review giai đoạn 1. Giai đoạn 2 được triển khai và review local theo kế hoạch 15 phiên. Cổng duyệt trước giai đoạn 3 vẫn áp dụng.
+
 ## 10/11/2026 — Cổng duyệt kế hoạch triển khai
 
 Người dùng yêu cầu đọc các file Markdown, chia task giai đoạn 1–4 thành các phiên/phase để review và **chỉ tiếp tục build sau khi người dùng đồng ý**. Kế hoạch chờ duyệt nằm tại [các phiên giai đoạn 1–4](superpowers/plans/2026-11-10-cac-phien-giai-doan-1-4.md). Phạm vi 1–4 đã duyệt trước đây không tự động cho phép bắt đầu phiên mới trong lúc chờ duyệt kế hoạch này.

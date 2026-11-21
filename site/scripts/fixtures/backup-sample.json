@@ -1,0 +1,13 @@
+{
+  "format": "bong-backup-v1",
+  "exportedAt": "2026-11-15T00:00:00.000Z",
+  "tables": {
+    "students": [{ "id": "sample-student", "user_id": "sample-original", "name": "An Mẫu", "contact": null, "notes": null, "archived_at": null, "created_at": "2026-11-01T00:00:00.000Z" }],
+    "rate_history": [{ "id": "sample-rate", "user_id": "sample-original", "student_id": "sample-student", "effective_from": "2026-11-01", "rate_vnd_per_hour": 100000, "created_at": "2026-11-01T00:00:00.000Z" }],
+    "sessions": [{ "id": "sample-session", "user_id": "sample-original", "planned_start_at": "2026-11-15T11:00:00.000Z", "planned_end_at": "2026-11-15T12:30:00.000Z", "planned_minutes": 90, "mode": "online", "location": null, "meeting_url": null, "notes": null, "deleted_at": null, "created_at": "2026-11-01T00:00:00.000Z" }],
+    "session_students": [{ "id": "sample-attendance", "user_id": "sample-original", "session_id": "sample-session", "student_id": "sample-student", "status": "completed", "actual_start_at": "2026-11-15T11:00:00.000Z", "actual_minutes": 90, "rate_snapshot_vnd_per_hour": 100000, "charge_vnd": 150000, "makeup_for_id": null, "created_at": "2026-11-01T00:00:00.000Z" }],
+    "fee_adjustments": [],
+    "payments": [{ "id": "sample-payment", "user_id": "sample-original", "student_id": "sample-student", "period_month": "2026-11-01", "kind": "received", "amount_vnd": 100000, "paid_on": "2026-11-15", "method": null, "note": null, "created_at": "2026-11-15T00:00:00.000Z" }],
+    "audit_events": []
+  }
+}

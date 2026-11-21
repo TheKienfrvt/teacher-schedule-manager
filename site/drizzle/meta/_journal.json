@@ -1,0 +1,27 @@
+{
+  "version": "7",
+  "dialect": "sqlite",
+  "entries": [
+    {
+      "idx": 0,
+      "version": "6",
+      "when": 1794712802688,
+      "tag": "0000_chunky_sentinels",
+      "breakpoints": true
+    },
+    {
+      "idx": 1,
+      "version": "6",
+      "when": 1794748841889,
+      "tag": "0001_simple_secret_warriors",
+      "breakpoints": true
+    },
+    {
+      "idx": 2,
+      "version": "6",
+      "when": 1794797172868,
+      "tag": "0002_curious_abomination",
+      "breakpoints": true
+    }
+  ]
+}

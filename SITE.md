@@ -1,0 +1,55 @@
+# Bông trên ChatGPT Sites
+
+- Site đang chạy: https://bong.cocoa-ape-5096.chatgpt.site
+- Phiên bản đã xuất bản: **5** (21/11/2026), mã nguồn commit `ecdab34c0e5e438e4d26f2cc641159cc6949385b`.
+- Mã nguồn dễ xem trong dự án này: `site/`. Đây là bản sao của mã đã xuất bản; thư mục triển khai Git nằm ở `.sites/bong/`.
+- Bản ứng dụng Supabase local cũ đã được gỡ khỏi mã nguồn dự án.
+
+## Xem mã
+
+- `site/app/site-app.tsx`: giao diện chính.
+- `site/legacy/features/students/StudentsPage.tsx`: danh sách học sinh và nhập đơn giá.
+- `site/legacy/features/attendance/AttendancePanel.tsx`: chốt buổi học, giá riêng và điều chỉnh tiền.
+- `site/legacy/features/reports/MonthlyPage.tsx`: học phí tháng, thanh toán, XLSX/PDF và tải sao lưu.
+- `site/legacy/features/reports/report-export.ts`: xuất XLSX/PDF từ cùng dữ liệu báo cáo.
+- `site/legacy/domain/vnd-input.ts`: tự thêm dấu chấm hàng nghìn khi nhập VND.
+- `site/app/api/bong/route.ts`: API của ứng dụng.
+- `site/db/schema.ts`: định nghĩa bảng dữ liệu.
+- `site/drizzle/`: migration 0000–0002, gồm bảng giao dịch và quy tắc lịch cố định.
+- `site/.openai/hosting.json`: mã dự án Sites và binding D1 `DB`.
+
+Muốn xem các file này, mở thư mục `D:\Bong` trong VS Code rồi mở `site/`. Sửa mã local không tự thay đổi Site online; phải xuất bản phiên bản mới.
+
+## Xem dữ liệu đang chạy
+
+Database của Site là Cloudflare D1 do ChatGPT Sites quản lý, binding tên `DB`. Ngày 21/11/2026, sau khi phát hành v5, đã đọc số dòng database production qua công cụ Sites:
+
+| Bảng | Số dòng | Nội dung |
+| --- | ---: | --- |
+| `students` | 4 | Hồ sơ học sinh |
+| `rate_history` | 4 | Lịch sử đơn giá |
+| `sessions` | 4 | Lịch buổi học |
+| `session_students` | 4 | Từng học sinh trong buổi học và tiền đã chốt |
+| `fee_adjustments` | 1 | Điều chỉnh tiền |
+| `audit_events` | 15 | Nhật ký thay đổi |
+| `payments` | 0 | Khoản nhận/hoàn tiền |
+| `weekly_rules` | 0 | Quy tắc lịch cố định |
+
+Bạn có thể vào **Sites** trong ChatGPT, tìm **Bông**, mở **Settings** và tìm mục database. Nếu giao diện tài khoản không hiện phần xem bảng, hãy yêu cầu Codex đọc bảng D1 cụ thể. Dữ liệu production nằm trên Sites; không nằm trong file `site/db/schema.ts` hay database Supabase local.
+
+Các bảng cũ giữ nguyên số dòng qua lần phát hành này. Bốn hồ sơ học sinh thuộc hai chủ dữ liệu (3/1); số dòng toàn database khác số dòng từng người thấy trong ứng dụng. API giới hạn theo `user_id`; việc thao tác trực tiếp trên v5 bằng hai phiên ChatGPT vẫn cần nghiệm thu.
+
+## Sao lưu và khôi phục local
+
+Trong trang **Học phí**, nút **Tải bản sao lưu JSON** xuất dữ liệu của tài khoản đang đăng nhập, gồm lịch cố định và giao dịch. Giữ file này ở nơi riêng tư. Để thử khôi phục vào **D1 local riêng**, mở PowerShell tại `D:\Bong\site`, build Site rồi chạy:
+
+```powershell
+npm run build
+node scripts/restore-backup.mjs <duong-dan-file-sao-luu.json> <user-id-local>
+```
+
+Script tạo database mới trong `outputs/restore-*`; không ghi vào D1 production. Đã thử với `scripts/fixtures/backup-sample.json`: 1 học sinh, 1 buổi, phải thu 150.000đ và đã nhận 100.000đ sau khôi phục. Chưa có thao tác khôi phục production tự động.
+
+## Nghiệm thu còn mở
+
+Đăng nhập trên URL thật bằng hai tài khoản, thử trang Học phí, lịch cố định, xóa điểm danh, tải file và tải lại để xác nhận dữ liệu còn. Bản local đã qua kiểm thử; PDF đã kiểm tra font Unicode và A4 bằng mã, nhưng chưa duyệt được trang PDF đã render trên máy này.

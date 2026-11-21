@@ -1,16 +1,16 @@
 # ARCHITECTURE — Kiến trúc ứng dụng
 
-**Trạng thái:** Định hướng kỹ thuật; nền giai đoạn 1 đã triển khai, các phần tài chính/xuất file chưa có · **Nguồn nghiệp vụ:** [PRD.md](PRD.md) · **Kế hoạch nền:** [KE_HOACH_PHAT_TRIEN_APP_LICH_HOC_HOC_PHI.md](../KE_HOACH_PHAT_TRIEN_APP_LICH_HOC_HOC_PHI.md)
+**Trạng thái:** Giai đoạn 1–2 đã review local; phần báo cáo tháng/thanh toán đang làm, xuất file chưa xong · **Nguồn nghiệp vụ:** [PRD.md](PRD.md) · **Kế hoạch nền:** [KE_HOACH_PHAT_TRIEN_APP_LICH_HOC_HOC_PHI.md](../KE_HOACH_PHAT_TRIEN_APP_LICH_HOC_HOC_PHI.md)
 
 ## 1. Lựa chọn công nghệ
 
 | Tầng | Công nghệ dự kiến | Vai trò |
 |---|---|---|
-| Web | TypeScript, React, Vite | Giao diện responsive và logic hiển thị. |
-| Dữ liệu | Supabase PostgreSQL, migration SQL | Lưu dữ liệu có quan hệ, ràng buộc, tổng hợp tháng. |
-| Xác thực | Supabase Auth | Đăng nhập giáo viên. |
-| Phân quyền | PostgreSQL Row Level Security (RLS) | Cô lập dữ liệu theo giáo viên ngay tại database. |
-| Hosting | Cloudflare Workers Static Assets | Phục vụ bản build tĩnh; không cần máy chủ React riêng trong bản đầu. |
+| Web | React/TypeScript trên ChatGPT Sites | Giao diện responsive và logic hiển thị. |
+| Dữ liệu online | Sites D1, migration SQL | Lưu dữ liệu có quan hệ; mã Supabase local là nguồn để chuyển quy tắc. |
+| Xác thực online | Đăng nhập ChatGPT do Sites cung cấp | Giáo viên vào Site riêng tư. |
+| Phân quyền online | Kiểm tra `userId` tại từng API của Site | Cô lập dữ liệu theo giáo viên ở phía server. |
+| Hosting | ChatGPT Sites Worker | Phục vụ giao diện và API cùng một Site. |
 | Xuất file | Thư viện TypeScript XLSX/PDF được chọn khi làm task xuất file | Cùng một dữ liệu bảng kê tạo màn hình và file; PDF phải có font Unicode tiếng Việt. |
 
 Đây là **hướng triển khai**, không phải mô tả hệ thống đã chạy. So sánh phương án Firebase và giới hạn miễn phí có dẫn nguồn trong [kế hoạch](../KE_HOACH_PHAT_TRIEN_APP_LICH_HOC_HOC_PHI.md). Trước khi dùng dữ liệu thật phải kiểm tra lại điều khoản và quota hiện hành.
@@ -113,4 +113,4 @@ Chỉ tạo các thư mục khi task tương ứng bắt đầu. Sáu file Markd
 
 ## 8. Triển khai theo giai đoạn
 
-Giai đoạn 1 chạy local với dữ liệu thử: Auth, hồ sơ/giá học sinh, lịch và RLS. Các giai đoạn sau mới thêm chốt tiền, báo cáo, file và phát hành. Khi phát hành, build Vite thành tài nguyên tĩnh, triển khai lên Cloudflare và cấu hình Supabase; kiểm tra đăng nhập, quyền, timezone, xuất file, quota và khôi phục. Trình tự và điều kiện hoàn thành nằm ở [TASKS.md](TASKS.md).
+Giai đoạn 1–2 đã được kiểm tra local với dữ liệu thử trên Supabase. Theo hướng mới ngày 15/11/2026, chuyển các thao tác của bản lịch + chốt tiền sang API Sites và D1, dùng định danh ChatGPT theo Site cho từng bản ghi. Phát hành riêng tư sau khi kiểm tra lưu bền và phân quyền trên Site thật. Không đưa URL/khóa Supabase local vào bản Site. Bản báo cáo tháng, thanh toán, xuất file và kiểm tra khôi phục được cập nhật tiếp lên cùng Site khi đạt tiêu chí riêng. Trình tự và điều kiện hoàn thành nằm ở [TASKS.md](TASKS.md).

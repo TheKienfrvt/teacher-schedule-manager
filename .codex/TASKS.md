@@ -1,6 +1,24 @@
-# TASKS — Danh sách việc theo thứ tự
+﻿# TASKS — Danh sách việc theo thứ tự
 
-**Quy ước:** `[ ]` chưa nghiệm thu, `[x]` đã nghiệm thu và có bằng chứng trong [PROGRESS.md](PROGRESS.md). Mỗi task ghi kết quả có thể xem, cách kiểm tra và phụ thuộc. Trạng thái mã và kiểm thử cập nhật tại [PROGRESS.md](PROGRESS.md); chưa có bản phát hành.
+**Quy ước:** `[ ]` chưa nghiệm thu, `[x]` đã nghiệm thu và có bằng chứng trong [PROGRESS.md](PROGRESS.md). Mỗi task ghi kết quả có thể xem, cách kiểm tra và phụ thuộc. Site phiên bản 5 đã phát hành ngày 21/11/2026; phần kiểm tra cần đăng nhập trên URL thật vẫn mở.
+
+## Trạng thái hiện tại — 21/11/2026
+
+**Local:** Giai đoạn 1–3 đã qua các kiểm thử đã ghi; 15/20 task giai đoạn 1–4 được đánh dấu nghiệm thu local. Giai đoạn 4 đã có mã xuất XLSX/PDF và sao lưu/khôi phục, nhưng chưa nghiệm thu toàn bộ đối chiếu file và bố cục PDF. Lịch cố định và xóa điểm danh có smoke local riêng.
+
+**Online:** Site Bông phiên bản 5 đã phát hành với 8 bảng D1; bảng cũ giữ nguyên số dòng và quyền chia sẻ vẫn riêng tư. Chưa đánh dấu xong T-05.1–T-05.3 vì thiếu kiểm tra thao tác bằng phiên ChatGPT thật trên bản mới. Chi tiết ở [PROGRESS.md](PROGRESS.md).
+
+## Đổi hướng phát hành — 15/11/2026
+
+Theo xác nhận mới của người dùng, **toàn bộ bản online chỉ dùng ChatGPT Sites**: giao diện và API chạy trên Site, dữ liệu có cấu trúc lưu trong Sites D1, khách truy cập dùng đăng nhập ChatGPT và Site mặc định riêng tư. Mã React/Vite + Supabase hiện tại là nguồn nghiệp vụ/giao diện để chuyển sang Site; không tạo Supabase online. Chỉ đưa bản lịch + chốt tiền lên khi đã chuyển đủ thao tác và kiểm tra dữ liệu lưu bền, phân quyền theo người dùng trên Site thật.
+
+**Mốc 15/11/2026:** Bản pilot riêng tư đã được phát hành trên Sites; xem URL, kiểm thử và phần chưa xác minh trong [PROGRESS.md](PROGRESS.md). Chưa nghiệm thu T-05.1/T-05.2 vì thiếu thao tác đăng nhập và ghi dữ liệu trên URL production bằng tài khoản chủ Site. Bản đủ báo cáo tháng, thanh toán, XLSX/PDF và khôi phục vẫn theo tiêu chí giai đoạn 3–4.
+
+## Review giai đoạn 2 — 11/11/2026
+
+**Đã nghiệm thu 11/20 task giai đoạn 1–4 = 55%**; nếu tính cả giai đoạn 0 là 14/23 = 60,9%. SQL **101/101 bài qua**, frontend **58/58 bài qua**; lint và build qua. Chrome thật đã chốt từng em, dạy bù đúng em và điều chỉnh có lý do trên desktop lẫn viewport mobile 390px; dữ liệu thử được dọn. Sửa sau chốt thực hiện bằng khoản điều chỉnh tiền có lý do và audit; giờ/phút của dòng đã chốt được giữ nguyên. [Bằng chứng và giới hạn](PROGRESS.md).
+
+**Cổng duyệt:** Dừng trước giai đoạn 3 để người dùng duyệt. Chưa thử trên điện thoại vật lý, dữ liệu lớn hoặc môi trường phát hành.
 
 ## Review giai đoạn 1 — 11/11/2026
 
@@ -29,7 +47,7 @@
 
 Đã chia 20 task giai đoạn 1–4 thành **15 phiên** trong [kế hoạch phiên 10/11/2026](../docs/superpowers/plans/2026-11-10-cac-phien-giai-doan-1-4.md). Phase 1 có 4 phiên (sửa nền, Auth/học sinh, lịch, review); phase 2 có 3 phiên (chốt tiền, hủy/bù, review); phase 3 có 4 phiên (giao dịch, báo cáo, giao diện thanh toán, review); phase 4 có 4 phiên (mẫu xuất/XLSX, PDF, khôi phục, review). Mỗi phiên chỉ cập nhật các task gốc khi đã đạt tiêu chí.
 
-**Điểm dừng:** Người dùng đã đồng ý bắt đầu kế hoạch ngày 10/11/2026. Phiên 1.1 đã được kiểm tra; tiếp tục các phiên còn lại của phase 1. Sau review mỗi phase, trình kết quả và chờ đồng ý để sang phase kế tiếp.
+**Điểm dừng hiện tại:** Mốc chờ duyệt trước phase 3 đã được yêu cầu mới thay thế. Phase 3 đã kiểm local; bản online v5 cần nghiệm thu bằng tài khoản thật.
 
 ## Giai đoạn 0 — Chốt tài liệu và quy tắc
 
@@ -51,17 +69,17 @@
 
 ## Giai đoạn 2 — Xác nhận học và học phí từng em
 
-- [ ] **T-02.1 — Trạng thái tham gia từng học sinh.** Xác nhận đã học/nghỉ/hủy cho từng em; nhập giờ bắt đầu và phút thực học riêng, có nút áp dụng chung cho nhóm. Kiểm tra: trong buổi An+Bình, An học 90 phút còn Bình nghỉ thì chỉ An được chốt học. Phụ thuộc: T-01.7, T-00.2.
-- [ ] **T-02.2 — Tính và chốt tiền.** Dùng đơn giá có hiệu lực hoặc giá riêng có lý do; lưu snapshot và tính số nguyên VND từng dòng. Kiểm tra: An 100.000đ × 90 phút = 150.000đ; Bình 120.000đ × 90 phút = 180.000đ; lịch `scheduled` = 0đ; 100.001đ × 30 phút = 50.001đ. Phụ thuộc: T-02.1.
-- [ ] **T-02.3 — Hủy, dạy bù, sửa sau chốt và audit.** Dạy bù liên kết đúng em cần bù; thay tiền có lý do và điều chỉnh. Kiểm tra: một em nghỉ không hủy tiền em khác; buổi bù chỉ đếm một lần; buổi đã thu không xóa cứng. Phụ thuộc: T-02.2.
-- [ ] **T-02.4 — Review giai đoạn 2.** Kiểm thử giá đổi giữa tháng, phút thực tế khác dự kiến, học nhóm, qua nửa đêm và sửa đã chốt. Phụ thuộc: T-02.1 đến T-02.3.
+- [x] **T-02.1 — Trạng thái tham gia từng học sinh.** Xác nhận đã học/nghỉ/hủy cho từng em; nhập giờ bắt đầu và phút thực học riêng, có nút áp dụng chung cho nhóm. Kiểm tra: trong buổi An+Bình, An học 90 phút còn Bình nghỉ thì chỉ An được chốt học. Phụ thuộc: T-01.7, T-00.2.
+- [x] **T-02.2 — Tính và chốt tiền.** Dùng đơn giá có hiệu lực hoặc giá riêng có lý do; lưu snapshot và tính số nguyên VND từng dòng. Kiểm tra: An 100.000đ × 90 phút = 150.000đ; Bình 120.000đ × 90 phút = 180.000đ; lịch `scheduled` = 0đ; 100.001đ × 30 phút = 50.001đ. Phụ thuộc: T-02.1.
+- [x] **T-02.3 — Hủy, dạy bù, sửa sau chốt và audit.** Dạy bù liên kết đúng em cần bù; thay tiền có lý do và điều chỉnh. Kiểm tra: một em nghỉ không hủy tiền em khác; buổi bù chỉ đếm một lần; buổi đã thu không xóa cứng. Phụ thuộc: T-02.2.
+- [x] **T-02.4 — Review giai đoạn 2.** Kiểm thử giá đổi giữa tháng, phút thực tế khác dự kiến, học nhóm, qua nửa đêm và sửa đã chốt. Phụ thuộc: T-02.1 đến T-02.3.
 
 ## Giai đoạn 3 — Tổng kết tháng và thanh toán
 
-- [ ] **T-03.1 — Tổng kết từng học sinh.** Lọc kỳ theo giờ bắt đầu thực tế tại Việt Nam; hiện các dòng, phút, giá, tiền. Kiểm tra: không cộng tiền Bình vào An; buổi bắt đầu 30/11 và kết thúc 01/12 thuộc tháng 11. Phụ thuộc: T-02.4.
-- [ ] **T-03.2 — Tổng quan mọi học sinh.** Hiện số buổi, phút, phải thu, đã thu, còn thu từng em và tổng. Kiểm tra: tổng danh sách khớp cộng từng báo cáo. Phụ thuộc: T-03.1.
-- [ ] **T-03.3 — Giao dịch thanh toán và điều chỉnh.** Ghi nhiều khoản nhận/hoàn theo em và kỳ; không âm thầm sửa lịch sử. Kiểm tra: An phải thu 320.000đ, đã nhận 200.000đ, còn 120.000đ. Phụ thuộc: T-03.1.
-- [ ] **T-03.4 — Review giai đoạn 3.** Đối soát tiền và RLS cho dữ liệu tháng/thanh toán; xử lý tình huống điều chỉnh sau khi đã thu. Phụ thuộc: T-03.2, T-03.3.
+- [x] **T-03.1 — Tổng kết từng học sinh.** Lọc kỳ theo giờ bắt đầu thực tế tại Việt Nam; hiện các dòng, phút, giá, tiền. Kiểm tra: không cộng tiền Bình vào An; buổi bắt đầu 30/11 và kết thúc 01/12 thuộc tháng 11. Phụ thuộc: T-02.4.
+- [x] **T-03.2 — Tổng quan mọi học sinh.** Hiện số buổi, phút, phải thu, đã thu, còn thu từng em và tổng. Kiểm tra: tổng danh sách khớp cộng từng báo cáo. Phụ thuộc: T-03.1.
+- [x] **T-03.3 — Giao dịch thanh toán và điều chỉnh.** Ghi nhiều khoản nhận/hoàn theo em và kỳ; không âm thầm sửa lịch sử. Kiểm tra: An phải thu 320.000đ, đã nhận 200.000đ, còn 120.000đ. Phụ thuộc: T-03.1.
+- [x] **T-03.4 — Review giai đoạn 3.** Đối soát tiền và RLS cho dữ liệu tháng/thanh toán; xử lý tình huống điều chỉnh sau khi đã thu. Phụ thuộc: T-03.2, T-03.3.
 
 ## Giai đoạn 4 — Xuất báo cáo và sao lưu
 
@@ -73,9 +91,10 @@
 
 ## Giai đoạn 5 — Phát hành và cải tiến
 
-- [ ] **T-05.1 — Chuẩn bị môi trường triển khai.** Kiểm tra điều khoản/quota hiện hành, cấu hình Auth, khóa công khai, RLS, URL và HTTPS. Phụ thuộc: T-04.5.
-- [ ] **T-05.2 — Phát hành web và kiểm tra thực tế.** Thử đăng nhập, lịch, học phí, xuất file trên điện thoại và máy tính; theo dõi quota và lịch sao lưu. Phụ thuộc: T-05.1 và chỉ thực hiện khi việc phát hành đã được người dùng giao/duyệt.
-- [ ] **T-05.3 — Đánh giá mở rộng.** Xem nhu cầu PWA, lịch lặp và đồng bộ khi mất mạng; tạo task riêng khi có nhu cầu. Phụ thuộc: T-05.2.
+- [ ] **T-05.1 — Chuyển bản pilot sang Sites.** Dùng Sites D1 cho học sinh/đơn giá, lịch nhóm, thực học, tiền và audit; dùng đăng nhập ChatGPT, xác minh chủ dữ liệu ở mọi API. Giữ quy tắc tiền/thời gian đã review, có migration D1 và kiểm thử dữ liệu hai tài khoản. Không dùng Supabase online. Phụ thuộc: T-02.4.
+- [ ] **T-05.2 — Đưa bản dùng thử lên ChatGPT Sites.** Chỉ mở các chức năng đã review; ẩn phần tổng kết/thanh toán còn đang làm. Build và phát hành Site riêng tư. Kiểm tra đăng nhập, học sinh, lịch, chốt từng em, đăng xuất, dữ liệu còn sau tải lại, và cô lập hai tài khoản trên URL thật; ghi URL và kết quả trong `PROGRESS.md`. Phụ thuộc: T-05.1. Chỉ đánh dấu xong khi Site chạy online với D1.
+- [ ] **T-05.3 — Nâng bản online lên đủ chức năng.** Sau review giai đoạn 3–4, cập nhật cùng Site; kiểm tra thanh toán, tổng kết tháng, XLSX/PDF, dữ liệu và khôi phục trên môi trường phát hành. Phụ thuộc: T-03.4, T-04.5 và T-05.2.
+- [ ] **T-05.4 — Đánh giá mở rộng.** Xem nhu cầu PWA, lịch lặp và đồng bộ khi mất mạng; tạo task riêng khi có nhu cầu. Phụ thuộc: T-05.2.
 
 ## Quy tắc cập nhật task
 

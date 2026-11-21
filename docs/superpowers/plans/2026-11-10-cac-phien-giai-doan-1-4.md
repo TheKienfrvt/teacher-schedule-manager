@@ -13,8 +13,8 @@
 ## Trạng thái và quyền bắt đầu
 
 - Người dùng đã đồng ý bắt đầu triển khai ngày 10/11/2026. Các cổng duyệt sau mỗi phase vẫn áp dụng.
-- Cập nhật 11/11/2026: đã nghiệm thu 7/20 task của giai đoạn 1–4, toàn bộ `T-01.1`–`T-01.7`. Browser smoke thao tác ghi desktop/mobile và SQL/frontend test đã qua. Dừng trước phase 2 để người dùng duyệt; không coi hàm tính tiền thuần là chức năng giai đoạn 2 đã xong.
-- Sau khi người dùng đồng ý, bắt đầu **Phiên 1.1**. Cuối mỗi phase, gửi kết quả, lỗi còn lại và chờ người dùng đồng ý phase tiếp theo. Không tự chuyển phase. Giai đoạn 5 (phát hành) không nằm trong kế hoạch này.
+- Cập nhật 11/11/2026: người dùng đã duyệt phase 2. Đã nghiệm thu 11/20 task của giai đoạn 1–4, toàn bộ `T-01.1`–`T-02.4`. Browser smoke thao tác ghi desktop/mobile và SQL/frontend test đã qua. Dừng trước phase 3 để người dùng duyệt.
+- Sau review phase 2, gửi kết quả và chờ người dùng đồng ý phase 3. Không tự chuyển phase. Giai đoạn 5 (phát hành) không nằm trong kế hoạch này.
 - Hai kế hoạch ngày 09/11/2026 vẫn là tài liệu tham khảo kỹ thuật; **tài liệu này quyết định thứ tự phiên và điểm dừng** sau khi được duyệt.
 - Chỉ đánh dấu `[x]` trong `TASKS.md` khi đạt tiêu chí của task và có bằng chứng trong `PROGRESS.md`. Nếu test bị công cụ chặn, ghi rõ là *chưa kiểm chứng*.
 
