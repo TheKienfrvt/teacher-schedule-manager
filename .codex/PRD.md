@@ -3,6 +3,8 @@
 **Trạng thái:** Bản đặc tả để triển khai theo giai đoạn · **Ngày:** 09/11/2026
 **Nguồn:** [Prompt gốc](../PROMPT_Codex_ke_hoach_app_lich_hoc_hoc_phi.md) · [Kế hoạch đã chú thích](../KE_HOACH_PHAT_TRIEN_APP_LICH_HOC_HOC_PHI.md)
 
+**Cập nhật phạm vi 22/11/2026:** Người dùng yêu cầu bỏ bản sao lưu JSON khỏi giao diện. Luồng Học phí là chọn tháng → chọn “Xem chi tiết” của một học sinh → xem bảng kê và xuất Excel/PDF của đúng em đó. Khôi phục dữ liệu production không còn là điều kiện nghiệm thu cho yêu cầu báo cáo này.
+
 ## 1. Sản phẩm và người dùng
 
 Ứng dụng web giúp **một giáo viên/gia sư** ghi lịch học, xác nhận thời gian đã học, theo dõi học phí từng học sinh theo tháng và tải bảng kê Excel/PDF. Giáo viên thao tác toàn bộ. **Học sinh và phụ huynh không có tài khoản**; giáo viên tự gửi file cho phụ huynh.
@@ -17,7 +19,7 @@ Một mục lịch có thể chứa **một hoặc nhiều học sinh**. Các m�
 - Lịch mới là **ghi chú ai dự kiến học lúc nào**, chưa phải buổi đã học và chưa phát sinh tiền.
 - Cuối tháng cần biết từng em đã học ngày nào, từ giờ nào đến giờ nào, bao nhiêu phút, trực tiếp hay online, giá và số tiền từng lần.
 - Giá thay đổi theo thời gian nhưng buổi đã chốt phải giữ giá khi học; thanh toán có thể nhận nhiều lần.
-- Bảng kê và dữ liệu học sinh phải được bảo vệ, xuất được tiếng Việt và có phương án sao lưu.
+- Bảng kê và dữ liệu học sinh phải được bảo vệ, xuất được tiếng Việt và chỉ chứa dữ liệu của đúng học sinh được chọn.
 
 ## 3. Kết quả mong muốn và giới hạn
 
@@ -55,7 +57,7 @@ Một mục lịch có thể chứa **một hoặc nhiều học sinh**. Các m�
 | FR-08 | Tổng kết tháng từng em và tổng quan | MVP | Số dòng, phút và tiền khớp các lần học đã xác nhận. |
 | FR-09 | Ghi thanh toán từng phần và khoản hoàn trả/điều chỉnh | MVP | Phải thu 320.000đ, nhận 200.000đ → còn 120.000đ. |
 | FR-10 | Xuất bảng kê XLSX/PDF | MVP | File mở được, có đủ dấu tiếng Việt và giá trị khớp màn hình. |
-| FR-11 | Sao lưu/xuất dữ liệu và thử khôi phục | Trước dữ liệu thật | Khôi phục thành công bộ dữ liệu mẫu trên môi trường thử. |
+| FR-11 | Sao lưu JSON — đã rút khỏi giao diện theo yêu cầu 22/11/2026 | Ngoài phạm vi báo cáo hiện tại | Giáo viên xem và xuất bảng kê Excel/PDF theo từng học sinh. |
 
 ## 6. Quy tắc học phí mặc định
 

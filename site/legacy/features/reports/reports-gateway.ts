@@ -4,5 +4,4 @@ export type PaymentDraft = { studentId: string, period: string, kind: 'received'
 export type ReportsGateway = {
   monthly: (period: string) => Promise<MonthlySnapshot>
   addPayment: (draft: PaymentDraft) => Promise<void>
-  exportBackup: () => Promise<unknown>
 }

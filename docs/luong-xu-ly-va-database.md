@@ -116,7 +116,7 @@ sequenceDiagram
 
 Buổi nhóm và điểm danh của học sinh khác không đổi. Giao dịch đã thu trong `payments` cũng được giữ để đối soát hoặc hoàn tiền.
 
-## 4. Báo cáo, thanh toán, xuất file và sao lưu
+## 4. Báo cáo, thanh toán và xuất chi tiết học sinh
 
 ```mermaid
 sequenceDiagram
@@ -135,7 +135,9 @@ sequenceDiagram
     API->>Calc: Tính từng học sinh và tổng tháng
     Calc-->>API: MonthlySnapshot
     API-->>UI: MonthlySnapshot
-    UI-->>GV: Buổi học, phải thu, đã thu, còn thu và cần đối soát
+    UI-->>GV: Tổng quan tháng và thẻ từng học sinh
+    GV->>UI: Chọn Xem chi tiết của một học sinh
+    UI-->>GV: Mở và cuộn tới bảng kê riêng của em
 
     opt Ghi nhận tiền hoặc hoàn tiền
         GV->>UI: Nhập số tiền, ngày, loại giao dịch
@@ -146,21 +148,13 @@ sequenceDiagram
     end
 
     opt Tải bảng kê
-        GV->>UI: Chọn XLSX hoặc PDF
-        UI->>File: Dùng chính MonthlySnapshot đang hiển thị
+        GV->>UI: Chọn Xuất Excel hoặc Xuất PDF trong bảng kê
+        UI->>File: Dùng MonthlySnapshot và học sinh đang xem
         File-->>GV: Tải file của một học sinh và một tháng
-    end
-
-    opt Tải bản sao lưu JSON
-        GV->>UI: Chọn Tải bản sao lưu
-        UI->>API: backup.export
-        API->>DB: Đọc tám bảng theo user_id
-        API-->>UI: JSON bong-backup-v1
-        UI-->>GV: Tải file JSON
     end
 ```
 
-Tháng của buổi học dựa vào `actual_start_at` theo `Asia/Ho_Chi_Minh`. Chỉ dòng `completed` tạo học phí. Khoản `fee_adjustments` loại `manual` tham gia tổng tiền; khoản `correction` giữ dấu vết khi sửa chốt. Bản sao lưu hiện được thử khôi phục vào D1 local riêng bằng [script khôi phục](../site/scripts/restore-backup.mjs); Site chưa có thao tác khôi phục production tự động.
+Tháng của buổi học dựa vào `actual_start_at` theo `Asia/Ho_Chi_Minh`. Chỉ dòng `completed` tạo học phí. Khoản `fee_adjustments` loại `manual` tham gia tổng tiền; khoản `correction` giữ dấu vết khi sửa chốt. Khi đổi tháng, đóng bảng kê cũ để chọn lại. Theo yêu cầu ngày 22/11/2026, giao diện báo cáo không còn nút sao lưu JSON.
 
 ## 5. Mô hình cơ sở dữ liệu D1
 

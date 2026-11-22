@@ -1,5 +1,13 @@
 # PROGRESS — Nhật ký tiến độ
 
+## Bỏ JSON và tập trung vào bảng kê từng học sinh — 22/11/2026
+
+- Theo yêu cầu mới của người dùng, bỏ nút tải sao lưu JSON và phần gọi sao lưu khỏi giao diện/gateway Học phí. Luồng mới: chọn tháng → “Xem chi tiết” của học sinh → mở, cuộn và chuyển focus tới bảng kê của đúng em → “Xuất Excel” hoặc “Xuất PDF”. Ban đầu chưa chọn học sinh thì chưa hiển thị bảng kê; đổi tháng đóng bảng kê cũ và chặn xuất nhầm kỳ.
+- Cập nhật PRD, TASKS, quyết định nghiệp vụ và hướng dẫn: JSON/khôi phục production đã rút khỏi tiêu chí nghiệm thu báo cáo theo yêu cầu mới. Các bằng chứng khôi phục trước đây là lịch sử.
+- TDD trình duyệt: test mới thất bại trên bản cũ tại assertion còn nút JSON, sau sửa đã qua. Chrome thật tải XLSX/PDF sau khi chuyển học sinh; XLSX có đúng tên và tổng tiền của em được chọn, PDF đọc được và cùng tên học sinh/kỳ. Đã kiểm chọn lại cùng em, chuyển em, đổi tháng xóa chi tiết cũ, focus/cuộn đúng và không tràn ngang ở 390px. Đã xem ảnh desktop/mobile từ local.
+- Review độc lập không phát hiện lỗi nghiêm trọng. Đã xử lý nhận xét về tải lại cùng tháng: giữ bảng kê khi làm mới số liệu, tạm khóa nút xuất để tránh mất vị trí xem. Kiểm tra trình duyệt chạy lại qua; nguồn cuối `node --test` **10/10 qua**, `tsc --noEmit` và build Sites đều exit 0.
+- Phát hành **v7**, nguồn `efd1808e2c6b277498ee75daaa61481d5b00bdef`, deployment `appgdep_6b02deb2cccc819191d49cd42d5ee4a3` báo **succeeded** tại URL cũ `https://bong.cocoa-ape-5096.chatgpt.site`. Quyền truy cập giữ theo Site hiện có; không đổi schema hoặc tạo dữ liệu thử production. Hai phiên đăng nhập thật và điện thoại vật lý vẫn chưa nghiệm thu.
+
 ## Nghiệm thu tiếp theo theo kế hoạch — 22/11/2026
 
 - Sites xác nhận Bông vẫn ở **v6**, URL cũ, quyền `custom` và một người xem ngoài. Trang chủ/API không đăng nhập đều HTTP 401; gửi cookie thử local `__sites_local_auth=1` lên production vẫn 401.
@@ -155,5 +163,5 @@ Các tài liệu đã phản ánh bốn điểm người dùng chú thích: **ch
 
 ## Bước tiếp theo
 
-1. Nghiệm thu v6 trên URL thật bằng phiên ChatGPT của chủ Site và người xem được mời: Học phí, lịch cố định, xóa điểm danh, xuất file và tải lại dữ liệu. Người dùng chưa thử được hai tài khoản trong phiên 22/11.
-2. Thử tải/mở PDF trên điện thoại vật lý; phần A4 đã render và duyệt. Khôi phục production chưa có quy trình được nghiệm thu; hiện chỉ có khôi phục local riêng.
+1. Nghiệm thu bản online v7 bằng phiên ChatGPT của chủ Site và người xem được mời: Học phí, lịch cố định, xóa điểm danh, xem/xuất bảng kê riêng và tải lại dữ liệu. Người dùng chưa thử được hai tài khoản trong phiên 22/11.
+2. Thử tải/mở PDF trên điện thoại vật lý; phần A4 đã render và duyệt. Theo yêu cầu mới, JSON/khôi phục production đã rút khỏi tiêu chí nghiệm thu báo cáo.

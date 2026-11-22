@@ -1,5 +1,7 @@
 # Nghiệm thu Bông v6 — 22/11/2026
 
+**Ghi chú phạm vi sau báo cáo:** Người dùng tiếp tục yêu cầu bỏ JSON khỏi giao diện và chỉ cần xem/xuất chi tiết từng học sinh; yêu cầu này đã phát hành ở v7. Phần khôi phục production bên dưới ghi lại giới hạn tại mốc v6, đã rút khỏi tiêu chí nghiệm thu báo cáo hiện tại. Xem [hướng dẫn hiện tại](../SITE.md).
+
 ## Kết quả đã kiểm tra trong phiên này
 
 | Hạng mục | Bằng chứng | Kết luận |

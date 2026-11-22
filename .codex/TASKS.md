@@ -1,14 +1,16 @@
 ﻿# TASKS — Danh sách việc theo thứ tự
 
-**Quy ước:** `[ ]` chưa nghiệm thu, `[x]` đã nghiệm thu và có bằng chứng trong [PROGRESS.md](PROGRESS.md). Mỗi task ghi kết quả có thể xem, cách kiểm tra và phụ thuộc. Site phiên bản 6 đã phát hành ngày 22/11/2026; phần kiểm tra cần đăng nhập trên URL thật vẫn mở.
+**Quy ước:** `[ ]` chưa nghiệm thu, `[x]` đã nghiệm thu và có bằng chứng trong [PROGRESS.md](PROGRESS.md). Mỗi task ghi kết quả có thể xem, cách kiểm tra và phụ thuộc. Site phiên bản 7 đã phát hành ngày 22/11/2026; phần kiểm tra cần đăng nhập trên URL thật vẫn mở.
 
 ## Trạng thái hiện tại — 22/11/2026
 
-**Local:** Giai đoạn 1–3 đã qua các kiểm thử đã ghi; 18/20 task giai đoạn 1–4 được đánh dấu nghiệm thu local. Giai đoạn 4 đã kiểm tra mẫu dữ liệu xuất chung, XLSX, PDF A4 và khôi phục mẫu mở rộng có lịch lặp/điều chỉnh/nhận/hoàn tiền; còn cần thử PDF trên điện thoại và chốt review bảo mật file theo phiên người dùng. Lịch cố định và xóa điểm danh có smoke local riêng. Test nguồn v6 chạy lại 10/10 qua ngày 22/11.
+**Điều chỉnh phạm vi theo người dùng:** Bỏ nút sao lưu JSON; Học phí chỉ cần chọn học sinh, xem chi tiết rồi xuất Excel/PDF của em đó. Bỏ yêu cầu nghiệm thu khôi phục production khỏi T-05.3; kết quả thử khôi phục trước đây được giữ như bằng chứng lịch sử.
 
-**Online:** Site Bông phiên bản 6 đã phát hành với 8 bảng D1; quyền chia sẻ vẫn riêng tư. Chưa đánh dấu xong T-05.1–T-05.3 vì thiếu kiểm tra thao tác bằng phiên ChatGPT thật trên bản mới. Chi tiết ở [PROGRESS.md](PROGRESS.md).
+**Local:** Giai đoạn 1–3 đã qua các kiểm thử đã ghi; 18/20 task giai đoạn 1–4 được đánh dấu nghiệm thu local. Giai đoạn 4 đã kiểm tra mẫu dữ liệu xuất chung, XLSX, PDF A4 và khôi phục mẫu mở rộng có lịch lặp/điều chỉnh/nhận/hoàn tiền; còn cần thử PDF trên điện thoại và chốt review bảo mật file theo phiên người dùng. Lịch cố định và xóa điểm danh có smoke local riêng. Nguồn v7 có 10/10 test qua cùng smoke chọn/xem/xuất riêng từng học sinh, TypeScript và build qua ngày 22/11.
 
-**Còn mở:** Người dùng chưa thử được hai tài khoản và PDF trên điện thoại; khôi phục hiện mới có công cụ local, chưa nghiệm thu phục hồi production. T-04.3/T-04.5 và T-05.1–T-05.3 vẫn mở. [Bảng bằng chứng mới nhất](../docs/nghiem-thu-bong-v6-2026-11-22.md).
+**Online:** Site Bông phiên bản 7 đã phát hành với luồng chọn học sinh → xem chi tiết → xuất Excel/PDF, đã bỏ nút JSON. Quyền chia sẻ vẫn riêng tư. Chưa đánh dấu xong T-05.1–T-05.3 vì thiếu kiểm tra thao tác bằng phiên ChatGPT thật trên bản mới. Chi tiết ở [PROGRESS.md](PROGRESS.md).
+
+**Còn mở:** Người dùng chưa thử được hai tài khoản và PDF trên điện thoại. T-04.3/T-04.5 và T-05.1–T-05.3 vẫn mở cho các tiêu chí tương ứng; khôi phục production đã rút khỏi phạm vi theo yêu cầu mới. [Bảng bằng chứng v6](../docs/nghiem-thu-bong-v6-2026-11-22.md).
 
 ## Đổi hướng phát hành — 15/11/2026
 
@@ -49,7 +51,7 @@ Theo xác nhận mới của người dùng, **toàn bộ bản online chỉ dù
 
 Đã chia 20 task giai đoạn 1–4 thành **15 phiên** trong [kế hoạch phiên 10/11/2026](../docs/superpowers/plans/2026-11-10-cac-phien-giai-doan-1-4.md). Phase 1 có 4 phiên (sửa nền, Auth/học sinh, lịch, review); phase 2 có 3 phiên (chốt tiền, hủy/bù, review); phase 3 có 4 phiên (giao dịch, báo cáo, giao diện thanh toán, review); phase 4 có 4 phiên (mẫu xuất/XLSX, PDF, khôi phục, review). Mỗi phiên chỉ cập nhật các task gốc khi đã đạt tiêu chí.
 
-**Điểm dừng hiện tại:** Mốc chờ duyệt trước phase 3 đã được yêu cầu mới thay thế. Phase 3 đã kiểm local; bản online v6 cần nghiệm thu bằng tài khoản thật.
+**Điểm dừng hiện tại:** Mốc chờ duyệt trước phase 3 đã được yêu cầu mới thay thế. Phase 3 đã kiểm local; bản online v7 cần nghiệm thu bằng tài khoản thật.
 
 ## Giai đoạn 0 — Chốt tài liệu và quy tắc
 
@@ -89,13 +91,13 @@ Theo xác nhận mới của người dùng, **toàn bộ bản online chỉ dù
 - [x] **T-04.2 — Xuất XLSX.** Giữ cột số tiền kiểu số, định dạng VND và ngày Việt Nam. Kiểm tra: mở file, cộng cột tiền được, tiếng Việt đúng. Phụ thuộc: T-04.1.
 - [ ] **T-04.3 — Xuất PDF.** Font Unicode, bố cục dùng được trên điện thoại và giấy A4. Kiểm tra: dấu tiếng Việt và tổng tiền khớp XLSX/màn hình. Phụ thuộc: T-04.1.
 - [x] **T-04.4 — Sao lưu/xuất dữ liệu và thử khôi phục.** Viết hướng dẫn vận hành và phục hồi bộ dữ liệu thử. Kiểm tra: dữ liệu học sinh, lịch, giá và thanh toán sau khôi phục đối soát được. Phụ thuộc: T-03.4.
-- [ ] **T-04.5 — Review giai đoạn 4.** So sánh 3 nơi hiển thị, kiểm tra bảo mật file và khả năng khôi phục. Phụ thuộc: T-04.2 đến T-04.4.
+- [ ] **T-04.5 — Review giai đoạn 4.** Theo phạm vi 22/11: chọn “Xem chi tiết”, đối chiếu bảng kê của đúng học sinh với Excel/PDF, kiểm tra bảo mật file theo tài khoản. Phụ thuộc: T-04.2, T-04.3.
 
 ## Giai đoạn 5 — Phát hành và cải tiến
 
 - [ ] **T-05.1 — Chuyển bản pilot sang Sites.** Dùng Sites D1 cho học sinh/đơn giá, lịch nhóm, thực học, tiền và audit; dùng đăng nhập ChatGPT, xác minh chủ dữ liệu ở mọi API. Giữ quy tắc tiền/thời gian đã review, có migration D1 và kiểm thử dữ liệu hai tài khoản. Không dùng Supabase online. Phụ thuộc: T-02.4.
 - [ ] **T-05.2 — Đưa bản dùng thử lên ChatGPT Sites.** Chỉ mở các chức năng đã review; ẩn phần tổng kết/thanh toán còn đang làm. Build và phát hành Site riêng tư. Kiểm tra đăng nhập, học sinh, lịch, chốt từng em, đăng xuất, dữ liệu còn sau tải lại, và cô lập hai tài khoản trên URL thật; ghi URL và kết quả trong `PROGRESS.md`. Phụ thuộc: T-05.1. Chỉ đánh dấu xong khi Site chạy online với D1.
-- [ ] **T-05.3 — Nâng bản online lên đủ chức năng.** Sau review giai đoạn 3–4, cập nhật cùng Site; kiểm tra thanh toán, tổng kết tháng, XLSX/PDF, dữ liệu và khôi phục trên môi trường phát hành. Phụ thuộc: T-03.4, T-04.5 và T-05.2.
+- [ ] **T-05.3 — Nâng bản online lên đủ chức năng.** Sau review giai đoạn 3–4, cập nhật cùng Site; kiểm tra thanh toán, tổng kết tháng, chọn/xem/xuất bảng kê riêng từng học sinh và lưu dữ liệu trên môi trường phát hành. Theo yêu cầu 22/11, không còn tiêu chí JSON/khôi phục production. Phụ thuộc: T-03.4, T-04.5 và T-05.2.
 - [x] **T-05.4 — Đánh giá mở rộng.** Đã đánh giá ngày 22/11/2026: lịch lặp đã có; chưa có nhu cầu cụ thể cho PWA và đồng bộ khi mất mạng, ghi nhận là tùy chọn cho lần nâng cấp sau. Tạo task xây dựng riêng khi có nhu cầu. Việc đánh giá được thực hiện sớm trong đợt nghiệm thu; triển khai mở rộng sau T-05.2. Bằng chứng: `docs/nghiem-thu-bong-v6-2026-11-22.md`.
 
 ## Quy tắc cập nhật task

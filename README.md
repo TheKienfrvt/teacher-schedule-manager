@@ -1,6 +1,6 @@
 # Bông — lịch học và học phí
 
-Ứng dụng phiên bản 6 đang chạy trên [ChatGPT Sites](https://bong.cocoa-ape-5096.chatgpt.site), dùng đăng nhập ChatGPT và database D1 của Sites. Xem [trạng thái nghiệm thu](.codex/PROGRESS.md).
+Ứng dụng phiên bản 7 đang chạy trên [ChatGPT Sites](https://bong.cocoa-ape-5096.chatgpt.site), dùng đăng nhập ChatGPT và database D1 của Sites. Trong Học phí, chọn **Xem chi tiết** của học sinh rồi **Xuất Excel/PDF** bảng kê của em đó. Xem [trạng thái nghiệm thu](.codex/PROGRESS.md).
 
 ## Mã nguồn
 

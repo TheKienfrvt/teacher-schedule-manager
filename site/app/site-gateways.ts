@@ -44,5 +44,4 @@ export const siteAttendance: AttendanceGateway = {
 export const siteReports: ReportsGateway = {
   monthly: (period) => call("reports.monthly", { period }),
   addPayment: (draft) => call("payments.create", draft),
-  exportBackup: () => call("backup.export"),
 };

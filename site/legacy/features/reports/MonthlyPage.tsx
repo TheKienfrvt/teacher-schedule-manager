@@ -1,4 +1,4 @@
-import { useEffect, useState, type FormEvent } from 'react'
+import { useEffect, useRef, useState, type FormEvent } from 'react'
 import { vietnamDateForInstant } from '../../domain/period'
 import { formatVndInput, normalizeVndInput } from '../../domain/vnd-input'
 import { formatVietnamTime } from '../sessions/session-time'
@@ -12,6 +12,7 @@ export function MonthlyPage({ gateway, teacherName }: { gateway: ReportsGateway,
   const [period, setPeriod] = useState(today().slice(0, 7))
   const [snapshot, setSnapshot] = useState<MonthlySnapshot | null>(null)
   const [selectedId, setSelectedId] = useState<string | null>(null)
+  const detailRef = useRef<HTMLElement>(null)
   const [refreshKey, setRefreshKey] = useState(0)
   const [loading, setLoading] = useState(true)
   const [busy, setBusy] = useState(false)
@@ -29,11 +30,25 @@ export function MonthlyPage({ gateway, teacherName }: { gateway: ReportsGateway,
     void gateway.monthly(period).then((value) => {
       if (!active) return
       setSnapshot(value)
-      setSelectedId((current) => value.students.some((student) => student.id === current) ? current : value.students[0]?.id ?? null)
+      setSelectedId((current) => value.students.some((student) => student.id === current) ? current : null)
     }).catch((cause) => { if (active) setError(cause instanceof Error ? cause.message : 'Không tải được báo cáo') })
       .finally(() => { if (active) setLoading(false) })
     return () => { active = false }
   }, [gateway, period, refreshKey])
+
+  useEffect(() => {
+    if (!selectedId) return
+    detailRef.current?.scrollIntoView({ block: 'start' })
+    detailRef.current?.focus({ preventScroll: true })
+  }, [selectedId])
+
+  function showDetails(studentId: string) {
+    setPaymentOpen(false)
+    if (studentId === selectedId) {
+      detailRef.current?.scrollIntoView({ block: 'start' })
+      detailRef.current?.focus({ preventScroll: true })
+    } else setSelectedId(studentId)
+  }
 
   const selected = snapshot?.students.find((student) => student.id === selectedId)
   async function savePayment(event: FormEvent<HTMLFormElement>) {
@@ -49,7 +64,7 @@ export function MonthlyPage({ gateway, teacherName }: { gateway: ReportsGateway,
     finally { setBusy(false) }
   }
   async function exportStatement(format: 'xlsx' | 'pdf') {
-    if (!selected || !snapshot) return
+    if (!selected || !snapshot || snapshot.period !== period || loading) return
     setBusy(true); setError(null)
     try {
       const { createXlsx, createPdf, download } = await import('./report-export')
@@ -65,26 +80,13 @@ export function MonthlyPage({ gateway, teacherName }: { gateway: ReportsGateway,
     } catch (cause) { setError(cause instanceof Error ? cause.message : 'Không xuất được bảng kê') }
     finally { setBusy(false) }
   }
-  async function exportBackup() {
-    setBusy(true); setError(null)
-    try {
-      const backup = await gateway.exportBackup()
-      const url = URL.createObjectURL(new Blob([JSON.stringify(backup, null, 2)], { type: 'application/json' }))
-      const link = document.createElement('a')
-      link.href = url; link.download = `bong-sao-luu-${today()}.json`
-      document.body.appendChild(link); link.click(); link.remove()
-      setTimeout(() => URL.revokeObjectURL(url), 60_000)
-    } catch (cause) { setError(cause instanceof Error ? cause.message : 'Không tải được bản sao lưu') }
-    finally { setBusy(false) }
-  }
 
   return <>
     <header className="page-header"><div><p className="eyebrow">GÓC HỌC PHÍ</p><h1>Học phí tháng</h1><p className="page-description">Xem từng buổi đã học, khoản điều chỉnh và tiền đã nhận của mỗi em.</p></div></header>
-    <div className="calendar-controls"><label className="month-picker">Tháng xem<input type="month" value={period} onChange={(event) => { if (event.target.value) setPeriod(event.target.value) }} /></label></div>
-    <p className="backup-action"><button type="button" disabled={busy} onClick={() => void exportBackup()}>Tải bản sao lưu JSON</button><small>Gồm dữ liệu học sinh, lịch, điểm danh, học phí và giao dịch của tài khoản này.</small></p>
+    <div className="calendar-controls"><label className="month-picker">Tháng xem<input type="month" value={period} onChange={(event) => { if (event.target.value) { setPeriod(event.target.value); setSelectedId(null); setPaymentOpen(false) } }} /></label></div>
     {error && <p role="alert" className="form-error">{error}</p>}
     {loading && <p role="status">Đang tải học phí…</p>}
-    {snapshot && <>
+    {snapshot && snapshot.period === period && <>
       <section className="content-card monthly-overview" aria-label="Tổng quan tháng">
         <h2>Tổng tháng {period.slice(5, 7)}/{period.slice(0, 4)}</h2>
         <div className="monthly-metrics">
@@ -100,13 +102,13 @@ export function MonthlyPage({ gateway, teacherName }: { gateway: ReportsGateway,
           <h3>{student.name}</h3><p>{student.totals.lessonCount} buổi · {student.totals.totalMinutes} phút</p>
           <p>Phải thu: <strong>{money(student.totals.dueVnd)}</strong></p><p>Đã thu ròng: {money(student.totals.paidVnd)}</p><p>Còn thu: <strong>{money(student.totals.remainingVnd)}</strong></p>
           {student.totals.reconcileVnd > 0 && <p>Cần đối soát: {money(student.totals.reconcileVnd)}</p>}
-          <button type="button" onClick={() => { setSelectedId(student.id); setPaymentOpen(false) }} aria-pressed={student.id === selectedId}>Xem chi tiết</button>
+          <button type="button" onClick={() => showDetails(student.id)} aria-pressed={student.id === selectedId} aria-controls="student-monthly-detail">Xem chi tiết</button>
         </article>)}</div>}
       </section>
-      {selected && <section className="content-card monthly-detail" aria-label={`Bảng kê ${selected.name}`}>
+      {selected && <section id="student-monthly-detail" ref={detailRef} tabIndex={-1} className="content-card monthly-detail" aria-label={`Bảng kê ${selected.name}`}>
         <h2>Bảng kê {selected.name} · {period.slice(5, 7)}/{period.slice(0, 4)}</h2>
         <p>Giáo viên: {teacherName}</p>
-        <div className="report-export-actions"><button type="button" disabled={busy} onClick={() => void exportStatement('xlsx')}>Tải XLSX</button><button type="button" disabled={busy} onClick={() => void exportStatement('pdf')}>Tải PDF</button></div>
+        <div className="report-export-actions"><button type="button" disabled={busy || loading} onClick={() => void exportStatement('xlsx')}>Xuất Excel</button><button type="button" disabled={busy || loading} onClick={() => void exportStatement('pdf')}>Xuất PDF</button></div>
         <h3>Buổi đã học</h3>
         {selected.lines.length === 0 ? <p>Tháng này chưa có buổi đã học.</p> : <ul className="monthly-lines">{selected.lines.map((line) => {
           const endAt = new Date(new Date(line.startAt).getTime() + line.minutes * 60_000).toISOString()

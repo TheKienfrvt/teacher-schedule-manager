@@ -1,5 +1,9 @@
 # Quyết định nghiệp vụ
 
+## 22/11/2026 — Xem và xuất chi tiết từng học sinh
+
+Người dùng yêu cầu bỏ bản sao lưu JSON khỏi giao diện Học phí, chỉ cần xem chi tiết rồi xuất báo cáo chi tiết học sinh. Trang ban đầu hiển thị tổng quan và thẻ học sinh; bấm “Xem chi tiết” mở bảng kê của đúng em và đưa màn hình tới bảng kê, nơi có “Xuất Excel” và “Xuất PDF”. Khi đổi tháng, đóng bảng kê cũ để chọn lại. JSON và khôi phục production được rút khỏi điều kiện nghiệm thu của luồng báo cáo hiện tại.
+
 ## 16/11/2026 — Lịch lặp và xóa điểm danh bấm nhầm
 
 Người dùng duyệt lịch học cố định theo từng thứ cho mỗi học sinh, có thể chọn nhiều thứ cùng giờ trong một lần nhập, và ngừng lịch từ hồ sơ học sinh. Buổi tự tạo là lịch dự kiến 0đ, chỉ tính tiền sau khi chốt đã học. Xóa điểm danh chỉ hoàn tác kết quả của đúng học sinh bị bấm nhầm; buổi học và kết quả của học sinh khác được giữ lại. Thiết kế chi tiết: [lịch lặp và xóa điểm danh](superpowers/specs/2026-11-16-lich-lap-va-xoa-diem-danh-design.md).

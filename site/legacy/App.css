@@ -103,8 +103,6 @@ h2 { margin: 0; }
 .attendance-student p { margin: 0; }
 .attendance-student form { display: grid; gap: 10px; }
 .month-picker { display: grid; gap: 6px; font-size: 14px; font-weight: 700; }
-.backup-action { display: flex; flex-wrap: wrap; align-items: center; gap: 10px; color: #744e60; }
-.backup-action button { border: 1px solid #e7bbce; border-radius: 999px; background: #fff7fa; color: #883052; padding: 10px 16px; font-weight: 700; }
 .tuition-summary { padding: 20px 24px; margin-bottom: 24px; }
 .tuition-summary h2 { margin: 0 0 14px; font-size: 19px; color: #883052; }
 .tuition-summary-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; }
@@ -123,6 +121,8 @@ h2 { margin: 0; }
 .monthly-student p { margin: 7px 0; }
 .monthly-student button { margin-top: 8px; border: 1px solid #e7bbce; border-radius: 999px; background: #fff7fa; color: #883052; padding: 10px 16px; font-weight: 700; }
 .monthly-detail h3 { margin: 24px 0 12px; }
+.monthly-detail { scroll-margin-top: 24px; }
+.monthly-detail:focus { outline: 2px solid #a04368; outline-offset: 3px; }
 .report-export-actions { display: flex; gap: 8px; flex-wrap: wrap; margin: 14px 0; }
 .report-export-actions button { border: 1px solid #e7bbce; border-radius: 999px; background: #fff7fa; color: #883052; padding: 10px 16px; font-weight: 700; }
 .report-export-actions button:disabled { opacity: .6; }

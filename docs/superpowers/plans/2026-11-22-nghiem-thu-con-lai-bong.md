@@ -1,5 +1,7 @@
 # Nghiệm thu phần còn lại của Bông Implementation Plan
 
+**Điều chỉnh yêu cầu sau đợt nghiệm thu:** Người dùng đã yêu cầu bỏ JSON và tập trung vào xem/xuất chi tiết từng học sinh; luồng này đã phát hành ở v7. Task 4 và các tiêu chí còn mở về JSON/khôi phục production phía dưới là lịch sử của phạm vi cũ, không còn chặn nghiệm thu báo cáo hiện tại. Xem `docs/decisions.md` ngày 22/11 và `SITE.md`.
+
 > **For agentic workers:** REQUIRED SUB-SKILL: Use superpowers:executing-plans to implement this plan task-by-task. Steps use checkbox (`- [ ]`) syntax for tracking.
 
 **Goal:** Hoàn tất các bằng chứng nghiệm thu còn thiếu của Bông v6: hai tài khoản trên Site thật, lịch cố định, điểm danh, học phí, xuất file, sao lưu và tài liệu bàn giao.
