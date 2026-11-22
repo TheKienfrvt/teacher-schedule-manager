@@ -1,12 +1,12 @@
 ﻿# TASKS — Danh sách việc theo thứ tự
 
-**Quy ước:** `[ ]` chưa nghiệm thu, `[x]` đã nghiệm thu và có bằng chứng trong [PROGRESS.md](PROGRESS.md). Mỗi task ghi kết quả có thể xem, cách kiểm tra và phụ thuộc. Site phiên bản 5 đã phát hành ngày 21/11/2026; phần kiểm tra cần đăng nhập trên URL thật vẫn mở.
+**Quy ước:** `[ ]` chưa nghiệm thu, `[x]` đã nghiệm thu và có bằng chứng trong [PROGRESS.md](PROGRESS.md). Mỗi task ghi kết quả có thể xem, cách kiểm tra và phụ thuộc. Site phiên bản 6 đã phát hành ngày 22/11/2026; phần kiểm tra cần đăng nhập trên URL thật vẫn mở.
 
 ## Trạng thái hiện tại — 21/11/2026
 
-**Local:** Giai đoạn 1–3 đã qua các kiểm thử đã ghi; 15/20 task giai đoạn 1–4 được đánh dấu nghiệm thu local. Giai đoạn 4 đã có mã xuất XLSX/PDF và sao lưu/khôi phục, nhưng chưa nghiệm thu toàn bộ đối chiếu file và bố cục PDF. Lịch cố định và xóa điểm danh có smoke local riêng.
+**Local:** Giai đoạn 1–3 đã qua các kiểm thử đã ghi; 18/20 task giai đoạn 1–4 được đánh dấu nghiệm thu local. Giai đoạn 4 đã kiểm tra mẫu dữ liệu xuất chung, XLSX và khôi phục mẫu; còn cần thử PDF trên điện thoại và review tổng thể. Lịch cố định và xóa điểm danh có smoke local riêng.
 
-**Online:** Site Bông phiên bản 5 đã phát hành với 8 bảng D1; bảng cũ giữ nguyên số dòng và quyền chia sẻ vẫn riêng tư. Chưa đánh dấu xong T-05.1–T-05.3 vì thiếu kiểm tra thao tác bằng phiên ChatGPT thật trên bản mới. Chi tiết ở [PROGRESS.md](PROGRESS.md).
+**Online:** Site Bông phiên bản 6 đã phát hành với 8 bảng D1; quyền chia sẻ vẫn riêng tư. Chưa đánh dấu xong T-05.1–T-05.3 vì thiếu kiểm tra thao tác bằng phiên ChatGPT thật trên bản mới. Chi tiết ở [PROGRESS.md](PROGRESS.md).
 
 ## Đổi hướng phát hành — 15/11/2026
 
@@ -47,7 +47,7 @@ Theo xác nhận mới của người dùng, **toàn bộ bản online chỉ dù
 
 Đã chia 20 task giai đoạn 1–4 thành **15 phiên** trong [kế hoạch phiên 10/11/2026](../docs/superpowers/plans/2026-11-10-cac-phien-giai-doan-1-4.md). Phase 1 có 4 phiên (sửa nền, Auth/học sinh, lịch, review); phase 2 có 3 phiên (chốt tiền, hủy/bù, review); phase 3 có 4 phiên (giao dịch, báo cáo, giao diện thanh toán, review); phase 4 có 4 phiên (mẫu xuất/XLSX, PDF, khôi phục, review). Mỗi phiên chỉ cập nhật các task gốc khi đã đạt tiêu chí.
 
-**Điểm dừng hiện tại:** Mốc chờ duyệt trước phase 3 đã được yêu cầu mới thay thế. Phase 3 đã kiểm local; bản online v5 cần nghiệm thu bằng tài khoản thật.
+**Điểm dừng hiện tại:** Mốc chờ duyệt trước phase 3 đã được yêu cầu mới thay thế. Phase 3 đã kiểm local; bản online v6 cần nghiệm thu bằng tài khoản thật.
 
 ## Giai đoạn 0 — Chốt tài liệu và quy tắc
 
@@ -83,10 +83,10 @@ Theo xác nhận mới của người dùng, **toàn bộ bản online chỉ dù
 
 ## Giai đoạn 4 — Xuất báo cáo và sao lưu
 
-- [ ] **T-04.1 — Mẫu dữ liệu xuất chung.** Một bộ dữ liệu chuẩn cho màn hình, XLSX và PDF. Kiểm tra: mọi dòng và tổng giống nhau. Phụ thuộc: T-03.4.
-- [ ] **T-04.2 — Xuất XLSX.** Giữ cột số tiền kiểu số, định dạng VND và ngày Việt Nam. Kiểm tra: mở file, cộng cột tiền được, tiếng Việt đúng. Phụ thuộc: T-04.1.
+- [x] **T-04.1 — Mẫu dữ liệu xuất chung.** Một bộ dữ liệu chuẩn cho màn hình, XLSX và PDF. Kiểm tra: mọi dòng và tổng giống nhau. Phụ thuộc: T-03.4.
+- [x] **T-04.2 — Xuất XLSX.** Giữ cột số tiền kiểu số, định dạng VND và ngày Việt Nam. Kiểm tra: mở file, cộng cột tiền được, tiếng Việt đúng. Phụ thuộc: T-04.1.
 - [ ] **T-04.3 — Xuất PDF.** Font Unicode, bố cục dùng được trên điện thoại và giấy A4. Kiểm tra: dấu tiếng Việt và tổng tiền khớp XLSX/màn hình. Phụ thuộc: T-04.1.
-- [ ] **T-04.4 — Sao lưu/xuất dữ liệu và thử khôi phục.** Viết hướng dẫn vận hành và phục hồi bộ dữ liệu thử. Kiểm tra: dữ liệu học sinh, lịch, giá và thanh toán sau khôi phục đối soát được. Phụ thuộc: T-03.4.
+- [x] **T-04.4 — Sao lưu/xuất dữ liệu và thử khôi phục.** Viết hướng dẫn vận hành và phục hồi bộ dữ liệu thử. Kiểm tra: dữ liệu học sinh, lịch, giá và thanh toán sau khôi phục đối soát được. Phụ thuộc: T-03.4.
 - [ ] **T-04.5 — Review giai đoạn 4.** So sánh 3 nơi hiển thị, kiểm tra bảo mật file và khả năng khôi phục. Phụ thuộc: T-04.2 đến T-04.4.
 
 ## Giai đoạn 5 — Phát hành và cải tiến

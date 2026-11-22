@@ -38,7 +38,7 @@
 
 - [x] Dùng cùng snapshot tháng cho màn hình và cả hai file.
 - [x] Xuất bảng kê từng em với ngày, giờ, phút, đơn giá, tiền, điều chỉnh, thanh toán và tổng.
-- [ ] Kiểm tra giá trị số trong XLSX, tiếng Việt và bố cục PDF; so tổng với màn hình.
+- [x] Kiểm tra giá trị số trong XLSX, tiếng Việt và bố cục PDF; so tổng với màn hình.
 
 ## Task 3: Sao lưu và khôi phục
 

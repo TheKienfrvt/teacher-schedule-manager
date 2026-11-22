@@ -1,7 +1,7 @@
 # Bông trên ChatGPT Sites
 
 - Site đang chạy: https://bong.cocoa-ape-5096.chatgpt.site
-- Phiên bản đã xuất bản: **5** (21/11/2026), mã nguồn commit `ecdab34c0e5e438e4d26f2cc641159cc6949385b`.
+- Phiên bản đã xuất bản: **6** (22/11/2026), mã nguồn commit `f64a187611ce5b08851062fc30450245c9af53cd`.
 - Mã nguồn dễ xem trong dự án này: `site/`. Đây là bản sao của mã đã xuất bản; thư mục triển khai Git nằm ở `.sites/bong/`.
 - Bản ứng dụng Supabase local cũ đã được gỡ khỏi mã nguồn dự án.
 
@@ -37,7 +37,7 @@ Database của Site là Cloudflare D1 do ChatGPT Sites quản lý, binding tên 
 
 Bạn có thể vào **Sites** trong ChatGPT, tìm **Bông**, mở **Settings** và tìm mục database. Nếu giao diện tài khoản không hiện phần xem bảng, hãy yêu cầu Codex đọc bảng D1 cụ thể. Dữ liệu production nằm trên Sites; không nằm trong file `site/db/schema.ts` hay database Supabase local.
 
-Các bảng cũ giữ nguyên số dòng qua lần phát hành này. Bốn hồ sơ học sinh thuộc hai chủ dữ liệu (3/1); số dòng toàn database khác số dòng từng người thấy trong ứng dụng. API giới hạn theo `user_id`; việc thao tác trực tiếp trên v5 bằng hai phiên ChatGPT vẫn cần nghiệm thu.
+Các bảng cũ giữ nguyên số dòng qua lần phát hành v5. Bốn hồ sơ học sinh lúc đó thuộc hai chủ dữ liệu (3/1); số dòng toàn database khác số dòng từng người thấy trong ứng dụng. API giới hạn theo `user_id`; việc thao tác trực tiếp trên v6 bằng hai phiên ChatGPT vẫn cần nghiệm thu.
 
 ## Sao lưu và khôi phục local
 
@@ -52,4 +52,4 @@ Script tạo database mới trong `outputs/restore-*`; không ghi vào D1 produc
 
 ## Nghiệm thu còn mở
 
-Đăng nhập trên URL thật bằng hai tài khoản, thử trang Học phí, lịch cố định, xóa điểm danh, tải file và tải lại để xác nhận dữ liệu còn. Bản local đã qua kiểm thử; PDF đã kiểm tra font Unicode và A4 bằng mã, nhưng chưa duyệt được trang PDF đã render trên máy này.
+Đăng nhập trên URL thật bằng hai tài khoản, thử trang Học phí, lịch cố định, xóa điểm danh, tải file và tải lại để xác nhận dữ liệu còn. Bản local đã qua kiểm thử; PDF mẫu đã render và duyệt trực quan trên A4 với chữ tiếng Việt và tổng tiền đúng. Chưa thử PDF trên điện thoại vật lý.

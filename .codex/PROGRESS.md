@@ -1,5 +1,12 @@
 # PROGRESS — Nhật ký tiến độ
 
+## Xuất báo cáo và phát hành phiên bản 6 — 22/11/2026
+
+- Render PDF mẫu bằng Poppler và duyệt trang A4: tên, ghi chú tiếng Việt, ngày học, thanh toán và tổng tiền rõ, không chồng hoặc cắt chữ. Phát hiện ngày thanh toán còn dạng `YYYY-MM-DD`; đã sửa màn hình, XLSX và PDF sang `DD/MM/YYYY`. Test XLSX mới thất bại trước sửa và qua sau sửa.
+- Trên đúng checkout triển khai: `node --test` **10/10 qua**, `npx tsc --noEmit` **exit 0**, build Sites **exit 0**. Mẫu xuất cùng snapshot có phải thu 150.000đ, đã nhận 100.000đ, còn thu 50.000đ; ba giá trị trong XLSX là số, PDF hiển thị đúng và dùng font tiếng Việt. Khôi phục bản sao lưu mẫu vào D1 local riêng đã được kiểm ở lần trước.
+- Mẫu đối soát mở rộng trên checkout triển khai có hai buổi, điều chỉnh −20.000đ, nhận 150.000đ và hoàn 10.000đ. Snapshot, XLSX và PDF cùng cho phải thu 230.000đ, đã thu ròng 140.000đ, còn thu 90.000đ; các ô tổng trong XLSX là số. PDF một trang A4 đã render và duyệt, đủ dòng, chữ có dấu và không bị cắt. Giao diện dùng chính snapshot này để hiện từng dòng và tổng; chưa kiểm trực quan trên điện thoại vật lý.
+- Site Bông phiên bản **6**, nguồn commit `f64a187611ce5b08851062fc30450245c9af53cd`, deployment `appgdep_6b025aa9c3ac81919eee9be162f7e9d5` báo `succeeded` tại URL cũ. Sites xác nhận quyền `custom` với một người xem ngoài và tám bảng D1; trang chủ và API không đăng nhập đều trả 401. Chưa có phiên trình duyệt ChatGPT để nghiệm thu bằng hai tài khoản hoặc thử thao tác ghi trên production.
+
 ## Kiểm tra tiếp bản online — 22/11/2026
 
 - Công cụ Sites xác nhận Bông vẫn ở phiên bản 5 tại `https://bong.cocoa-ape-5096.chatgpt.site`, quyền truy cập `custom` với một người xem ngoài; D1 production hiện có đủ tám bảng, gồm `payments` và `weekly_rules`.

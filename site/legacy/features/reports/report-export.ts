@@ -36,7 +36,7 @@ export async function createXlsx(snapshot: MonthlySnapshot, student: MonthlyStud
   }
   sheet.addRow([])
   for (const item of student.adjustments) sheet.addRow(['Điều chỉnh', '', '', '', '', item.amountVnd, item.reason]).getCell(6).numFmt = '#,##0 "đ"'
-  for (const item of student.payments) sheet.addRow([item.kind === 'received' ? 'Đã nhận' : 'Đã hoàn', item.paidOn, '', item.method ?? '', '', item.amountVnd, item.note ?? '']).getCell(6).numFmt = '#,##0 "đ"'
+  for (const item of student.payments) sheet.addRow([item.kind === 'received' ? 'Đã nhận' : 'Đã hoàn', vnDate(item.paidOn), '', item.method ?? '', '', item.amountVnd, item.note ?? '']).getCell(6).numFmt = '#,##0 "đ"'
   sheet.addRow([])
   const summary: Array<[string, number]> = [
     ['Số buổi', student.totals.lessonCount], ['Tổng phút', student.totals.totalMinutes],
@@ -104,7 +104,7 @@ export async function createPdf(snapshot: MonthlySnapshot, student: MonthlyStude
   gap()
   text('THANH TOÁN', 12, true)
   if (student.payments.length === 0) text('Chưa ghi thanh toán.')
-  for (const item of student.payments) text(`${item.paidOn}  ·  ${item.kind === 'received' ? 'Đã nhận' : 'Đã hoàn'} ${money(item.amountVnd)}${item.method ? `  ·  ${item.method}` : ''}${item.note ? `  ·  ${item.note}` : ''}`)
+  for (const item of student.payments) text(`${vnDate(item.paidOn)}  ·  ${item.kind === 'received' ? 'Đã nhận' : 'Đã hoàn'} ${money(item.amountVnd)}${item.method ? `  ·  ${item.method}` : ''}${item.note ? `  ·  ${item.note}` : ''}`)
   gap()
   text('TỔNG KẾT', 12, true)
   text(`${student.totals.lessonCount} buổi  ·  ${student.totals.totalMinutes} phút`)
