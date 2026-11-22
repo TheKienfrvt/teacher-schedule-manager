@@ -1,5 +1,9 @@
 # Quyết định nghiệp vụ
 
+## 22/11/2026 — Lịch tháng riêng trong bảng kê học sinh
+
+Theo hai ảnh tham chiếu, bảng kê riêng cần lịch cả tháng theo cột thứ Hai–Chủ nhật, tô các ngày học và chỉ hiện tên/giờ của học sinh đang xem. Dữ liệu đánh dấu lấy từ các buổi đã chốt học, theo ngày bắt đầu thực học tại Việt Nam; lịch dự kiến/nghỉ/hủy không thành ngày đã học. Lịch đứng trước phần chi tiết; Excel có sheet Lịch tháng đầu tiên và PDF có trang lịch đầu tiên, rồi đến bảng kê và số tiền. Nhiều buổi cùng ngày được gộp đếm; phần xem trước tối đa hai buổi và số còn lại, chi tiết giữ đủ mọi buổi.
+
 ## 22/11/2026 — Xem và xuất chi tiết từng học sinh
 
 Người dùng yêu cầu bỏ bản sao lưu JSON khỏi giao diện Học phí, chỉ cần xem chi tiết rồi xuất báo cáo chi tiết học sinh. Trang ban đầu hiển thị tổng quan và thẻ học sinh; bấm “Xem chi tiết” mở bảng kê của đúng em và đưa màn hình tới bảng kê, nơi có “Xuất Excel” và “Xuất PDF”. Khi đổi tháng, đóng bảng kê cũ để chọn lại. JSON và khôi phục production được rút khỏi điều kiện nghiệm thu của luồng báo cáo hiện tại.

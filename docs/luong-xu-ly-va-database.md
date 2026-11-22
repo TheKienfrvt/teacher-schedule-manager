@@ -126,6 +126,7 @@ sequenceDiagram
     participant API as POST /api/bong
     participant DB as Cloudflare D1
     participant Calc as buildMonthlySnapshot
+    participant Month as buildStudentMonthCalendar
     participant File as XLSX/PDF trên trình duyệt
 
     GV->>UI: Chọn tháng
@@ -137,7 +138,9 @@ sequenceDiagram
     API-->>UI: MonthlySnapshot
     UI-->>GV: Tổng quan tháng và thẻ từng học sinh
     GV->>UI: Chọn Xem chi tiết của một học sinh
-    UI-->>GV: Mở và cuộn tới bảng kê riêng của em
+    UI->>Month: period và các buổi đã học của em
+    Month-->>UI: Các tuần thứ Hai–Chủ nhật, nhóm ngày Việt Nam
+    UI-->>GV: Mở bảng kê riêng, tô ngày đã học trong lịch tháng
 
     opt Ghi nhận tiền hoặc hoàn tiền
         GV->>UI: Nhập số tiền, ngày, loại giao dịch
@@ -150,11 +153,12 @@ sequenceDiagram
     opt Tải bảng kê
         GV->>UI: Chọn Xuất Excel hoặc Xuất PDF trong bảng kê
         UI->>File: Dùng MonthlySnapshot và học sinh đang xem
+        File->>Month: Dựng cùng lịch tháng của học sinh
         File-->>GV: Tải file của một học sinh và một tháng
     end
 ```
 
-Tháng của buổi học dựa vào `actual_start_at` theo `Asia/Ho_Chi_Minh`. Chỉ dòng `completed` tạo học phí. Khoản `fee_adjustments` loại `manual` tham gia tổng tiền; khoản `correction` giữ dấu vết khi sửa chốt. Khi đổi tháng, đóng bảng kê cũ để chọn lại. Theo yêu cầu ngày 22/11/2026, giao diện báo cáo không còn nút sao lưu JSON.
+Tháng của buổi học dựa vào `actual_start_at` theo `Asia/Ho_Chi_Minh`. Chỉ dòng `completed` tạo học phí và ngày được đánh dấu trên lịch bảng kê. Hàm dựng lịch lọc theo ID em đang xem, không trộn em khác học cùng ngày hoặc trùng tên. Excel có sheet Lịch tháng trước Bảng kê; PDF có trang lịch trước chi tiết. Khoản `fee_adjustments` loại `manual` tham gia tổng tiền; khoản `correction` giữ dấu vết khi sửa chốt. Khi đổi tháng, đóng bảng kê cũ để chọn lại. Theo yêu cầu ngày 22/11/2026, giao diện báo cáo không còn nút sao lưu JSON.
 
 ## 5. Mô hình cơ sở dữ liệu D1
 

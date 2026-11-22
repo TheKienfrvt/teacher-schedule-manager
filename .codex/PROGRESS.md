@@ -1,5 +1,14 @@
 # PROGRESS — Nhật ký tiến độ
 
+## Lịch tháng riêng trong bảng kê — 22/11/2026
+
+- Theo hai ảnh tham chiếu, thêm lịch trọn tháng thứ Hai–Chủ nhật ở đầu bảng kê riêng. Chỉ tô ngày có buổi đã chốt học của đúng ID học sinh, theo ngày bắt đầu tại Việt Nam; hiện số buổi, giờ và tên của em. Giữ các ngày không học trong lưới, phần chi tiết và tổng tiền phía dưới.
+- `buildStudentMonthCalendar` dùng chung cho React, sheet Excel Lịch tháng đầu tiên và trang PDF lịch đầu tiên; Bảng kê/chi tiết đứng sau. Không lấy buổi dự kiến/nghỉ/hủy, không trộn em khác cùng ngày hoặc tên trùng. Thêm `allowImportingTsExtensions` trong cấu hình TypeScript `noEmit` để cùng mô hình chạy được ở Node test và trình duyệt.
+- TDD: test mới đỏ trên bản cũ vì thiếu mô hình, sheet lịch và trang PDF; sau thực hiện, toàn bộ **17/17 test qua**, TypeScript và build Sites exit 0. Kiểm tra gồm tháng bắt đầu Chủ nhật và có sáu hàng, tháng nhuận/rỗng, nhiều buổi một ngày, biên tháng theo Việt Nam và lọc đúng học sinh.
+- Chrome thật kiểm dấu ngày khớp snapshot khi chọn/chuyển em và đổi tháng, tải XLSX/PDF có lịch, tổng tiền giữ nguyên, không tràn 390px. Đã xem ảnh desktop/mobile. PDF mẫu An học 15–16/11 lúc 18:00, tổng 200.000đ, không có Bình lúc 17:00; đã render và duyệt cả trang lịch lẫn chi tiết, cùng mẫu tên dài/năm buổi trong ngày.
+- Review độc lập kiểm 1.200 tháng (2000–2099) cho đúng ngày/thứ/hàng cuối; phát hiện hàng Excel quá cao với tên dài/nhiều buổi và tên liền chữ tràn điện thoại. Đã tái hiện test đỏ, sửa xem trước tối đa hai buổi + số còn lại và bẻ từ trong thẻ/bảng kê, rồi kiểm lại xanh. Tất cả buổi và tên đầy đủ vẫn giữ ở phần chi tiết.
+- Phát hành **v8**, nguồn `5e6aee76bdb4af7afd56162e90990817dc42e868`, deployment `appgdep_6b02f163c0148191ab18ca1f6e49b587` báo **succeeded** tại URL cũ. Không đổi schema hoặc tạo dữ liệu thử production. Kiểm tra trực tiếp bằng hai phiên thật và điện thoại vật lý vẫn là các tiêu chí riêng chưa nghiệm thu.
+
 ## Bỏ JSON và tập trung vào bảng kê từng học sinh — 22/11/2026
 
 - Theo yêu cầu mới của người dùng, bỏ nút tải sao lưu JSON và phần gọi sao lưu khỏi giao diện/gateway Học phí. Luồng mới: chọn tháng → “Xem chi tiết” của học sinh → mở, cuộn và chuyển focus tới bảng kê của đúng em → “Xuất Excel” hoặc “Xuất PDF”. Ban đầu chưa chọn học sinh thì chưa hiển thị bảng kê; đổi tháng đóng bảng kê cũ và chặn xuất nhầm kỳ.
@@ -163,5 +172,5 @@ Các tài liệu đã phản ánh bốn điểm người dùng chú thích: **ch
 
 ## Bước tiếp theo
 
-1. Nghiệm thu bản online v7 bằng phiên ChatGPT của chủ Site và người xem được mời: Học phí, lịch cố định, xóa điểm danh, xem/xuất bảng kê riêng và tải lại dữ liệu. Người dùng chưa thử được hai tài khoản trong phiên 22/11.
+1. Nghiệm thu bản online v8 bằng phiên ChatGPT của chủ Site và người xem được mời: Học phí, lịch cố định, xóa điểm danh, xem/xuất lịch tháng và bảng kê riêng, tải lại dữ liệu. Người dùng chưa thử được hai tài khoản trong phiên 22/11.
 2. Thử tải/mở PDF trên điện thoại vật lý; phần A4 đã render và duyệt. Theo yêu cầu mới, JSON/khôi phục production đã rút khỏi tiêu chí nghiệm thu báo cáo.

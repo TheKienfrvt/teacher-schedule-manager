@@ -4,6 +4,7 @@ import { formatVndInput, normalizeVndInput } from '../../domain/vnd-input'
 import { formatVietnamTime } from '../sessions/session-time'
 import type { MonthlySnapshot } from '../../domain/monthly-snapshot'
 import type { ReportsGateway } from './reports-gateway'
+import { StudentMonthCalendar } from './StudentMonthCalendar'
 
 const money = (value: number) => `${new Intl.NumberFormat('vi-VN').format(value)}đ`
 const today = () => vietnamDateForInstant(new Date().toISOString())
@@ -109,6 +110,7 @@ export function MonthlyPage({ gateway, teacherName }: { gateway: ReportsGateway,
         <h2>Bảng kê {selected.name} · {period.slice(5, 7)}/{period.slice(0, 4)}</h2>
         <p>Giáo viên: {teacherName}</p>
         <div className="report-export-actions"><button type="button" disabled={busy || loading} onClick={() => void exportStatement('xlsx')}>Xuất Excel</button><button type="button" disabled={busy || loading} onClick={() => void exportStatement('pdf')}>Xuất PDF</button></div>
+        <StudentMonthCalendar period={snapshot.period} student={selected} />
         <h3>Buổi đã học</h3>
         {selected.lines.length === 0 ? <p>Tháng này chưa có buổi đã học.</p> : <ul className="monthly-lines">{selected.lines.map((line) => {
           const endAt = new Date(new Date(line.startAt).getTime() + line.minutes * 60_000).toISOString()

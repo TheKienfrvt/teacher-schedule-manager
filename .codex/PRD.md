@@ -5,6 +5,8 @@
 
 **Cập nhật phạm vi 22/11/2026:** Người dùng yêu cầu bỏ bản sao lưu JSON khỏi giao diện. Luồng Học phí là chọn tháng → chọn “Xem chi tiết” của một học sinh → xem bảng kê và xuất Excel/PDF của đúng em đó. Khôi phục dữ liệu production không còn là điều kiện nghiệm thu cho yêu cầu báo cáo này.
 
+**Bổ sung cùng ngày:** Đầu bảng kê riêng hiển thị lịch trọn tháng, tuần từ thứ Hai đến Chủ nhật, tô ngày đã học và hiện số buổi/giờ/tên của riêng em đó. Excel/PDF có cùng lịch trước phần chi tiết. Ngày học tính theo giờ bắt đầu thực tế tại Việt Nam, không dùng ngày dự kiến hoặc tự đánh dấu buổi chưa chốt.
+
 ## 1. Sản phẩm và người dùng
 
 Ứng dụng web giúp **một giáo viên/gia sư** ghi lịch học, xác nhận thời gian đã học, theo dõi học phí từng học sinh theo tháng và tải bảng kê Excel/PDF. Giáo viên thao tác toàn bộ. **Học sinh và phụ huynh không có tài khoản**; giáo viên tự gửi file cho phụ huynh.

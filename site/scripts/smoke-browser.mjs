@@ -24,6 +24,7 @@ try {
   const send = (method, params = {}) => new Promise((done, fail) => { const id = ++nextId; pending.set(id, { done, fail }); socket.send(JSON.stringify({ id, method, params })); });
   const evaluate = async (expression) => { const result = await send("Runtime.evaluate", { expression, returnByValue: true, awaitPromise: true }); if (result.exceptionDetails) throw new Error("Browser JavaScript error"); return result.result.value; };
   await send("Page.enable");
+  await send('Emulation.setDeviceMetricsOverride', { width: 1440, height: 1100, deviceScaleFactor: 1, mobile: false });
   await send("Page.navigate", { url: `${base}/signin-with-chatgpt?return_to=%2F` });
   await waitFor(() => evaluate("document.querySelector('h1')?.textContent === 'Lịch học' && document.body?.textContent?.includes('Chi tiết') && !document.body?.textContent?.includes('Đang tải lịch')"));
   await mkdir(resolve('outputs'), { recursive: true });
@@ -40,7 +41,7 @@ try {
   await send("Emulation.setDeviceMetricsOverride", { width: 390, height: 844, deviceScaleFactor: 1, mobile: true });
   await waitFor(() => evaluate("document.documentElement.clientWidth === 390"));
   assert.ok((await evaluate("document.documentElement.scrollWidth")) <= 390, 'weekly form overflows mobile viewport');
-  await send("Emulation.clearDeviceMetricsOverride");
+  await send('Emulation.setDeviceMetricsOverride', { width: 1440, height: 1100, deviceScaleFactor: 1, mobile: false });
   await evaluate("document.querySelector('form.edit-card button[type=button]')?.click()");
   await evaluate("document.querySelector('.page-header button')?.click()");
   await waitFor(() => evaluate("!!document.querySelector('form.edit-card input[inputmode=numeric]')"));
@@ -52,14 +53,24 @@ try {
   assert.equal(await evaluate("document.body.textContent.includes('Tải bản sao lưu JSON')"), false, 'JSON backup must not appear in the tuition flow');
   assert.equal(await evaluate("!!document.querySelector('.monthly-detail')"), false, 'Choose a student before opening their statement');
   const report = await evaluate("(async () => { const response = await fetch('/api/bong', { method: 'POST', headers: { 'content-type': 'application/json' }, body: JSON.stringify({ action: 'reports.monthly', data: { period: document.querySelector('input[type=month]').value } }) }); return (await response.json()).data })()");
+  const assertCalendar = async (student) => {
+    const calendar = await evaluate("({ weekdays: [...document.querySelectorAll('.student-calendar-table th')].map(cell => cell.textContent), days: document.querySelectorAll('.student-calendar-table td[data-date]').length, marked: [...document.querySelectorAll('.student-calendar-table td.has-lessons')].map(cell => ({ date: cell.dataset.date, labels: [...cell.querySelectorAll('.student-calendar-preview span[title]')].map(item => item.title) })) })");
+    assert.deepEqual(calendar.weekdays, ['T2', 'T3', 'T4', 'T5', 'T6', 'T7', 'CN']);
+    assert.equal(calendar.days, new Date(Number(report.period.slice(0, 4)), Number(report.period.slice(5, 7)), 0).getDate());
+    const dates = [...new Set(student.lines.map(line => new Intl.DateTimeFormat('en-CA', { timeZone: 'Asia/Ho_Chi_Minh', year: 'numeric', month: '2-digit', day: '2-digit' }).format(new Date(line.startAt))))].sort();
+    assert.deepEqual(calendar.marked.map(day => day.date), dates);
+    for (const day of calendar.marked) for (const label of day.labels) assert.ok(label.endsWith(` · ${student.name}`));
+  };
   assert.ok(report.students.length >= 2, 'Browser fixture needs at least two students');
   await evaluate("document.querySelectorAll('.monthly-student button')[0].click()");
   await waitFor(() => evaluate("document.querySelector('.monthly-detail') === document.activeElement && document.querySelector('.monthly-detail').getBoundingClientRect().top >= 0 && document.querySelector('.monthly-detail').getBoundingClientRect().top < 160"));
   assert.ok((await evaluate("document.querySelector('.monthly-detail h2').textContent")).includes(report.students[0].name));
+  await assertCalendar(report.students[0]);
   await evaluate("window.scrollTo(0, 0); document.querySelectorAll('.monthly-student button')[0].click()");
   await waitFor(() => evaluate("document.querySelector('.monthly-detail').getBoundingClientRect().top >= 0 && document.querySelector('.monthly-detail').getBoundingClientRect().top < 160"));
   await evaluate("document.querySelectorAll('.monthly-student button')[1].click()");
   await waitFor(() => evaluate(`document.querySelector('.monthly-detail h2')?.textContent.includes(${JSON.stringify(report.students[1].name)}) && document.querySelectorAll('.monthly-student button')[1].getAttribute('aria-pressed') === 'true'`));
+  await assertCalendar(report.students[1]);
   const downloads = join(profile, 'downloads');
   await mkdir(downloads);
   await send('Browser.setDownloadBehavior', { behavior: 'allow', downloadPath: downloads });
@@ -67,7 +78,8 @@ try {
   const xlsxName = await waitFor(async () => (await readdir(downloads)).find(name => name.endsWith('.xlsx')));
   const workbook = new ExcelJS.Workbook();
   await workbook.xlsx.readFile(join(downloads, xlsxName));
-  const sheet = workbook.worksheets[0];
+  assert.equal(workbook.worksheets[0].name, 'Lịch tháng');
+  const sheet = workbook.getWorksheet('Bảng kê');
   assert.equal(sheet.getRow(3).getCell(2).value, report.students[1].name, 'Export must contain the student chosen after switching');
   const exportedRows = [];
   sheet.eachRow(row => exportedRows.push(row.values));
@@ -78,7 +90,8 @@ try {
   await evaluate("document.querySelectorAll('.report-export-actions button')[1].click()");
   const pdfName = await waitFor(async () => (await readdir(downloads)).find(name => name.endsWith('.pdf')));
   const pdf = await PDFDocument.load(await readFile(join(downloads, pdfName)));
-  assert.ok(pdf.getPageCount() > 0);
+  assert.ok(pdf.getPageCount() >= 2);
+  assert.equal(pdf.getTitle(), `Lịch học ${report.students[1].name} - ${report.period.slice(5, 7)}/${report.period.slice(0, 4)}`);
   assert.equal(pdfName.replace(/\.pdf$/, ''), xlsxName.replace(/\.xlsx$/, ''), 'Both exports must target the same student and month');
   const changeMonth = async (period) => evaluate(`(() => { const input = document.querySelector('input[type=month]'); Object.getOwnPropertyDescriptor(HTMLInputElement.prototype, 'value').set.call(input, ${JSON.stringify(period)}); input.dispatchEvent(new Event('input', { bubbles: true })); input.dispatchEvent(new Event('change', { bubbles: true })); })()`);
   const otherPeriod = report.period === '2026-12' ? '2026-11' : '2026-12';
@@ -97,6 +110,10 @@ try {
   await waitFor(() => evaluate("document.querySelector('.monthly-detail').getBoundingClientRect().top >= 0 && document.querySelector('.monthly-detail').getBoundingClientRect().top < 160"));
   const width = await evaluate("document.documentElement.scrollWidth");
   assert.ok(width <= 390, `mobile page width ${width}`);
+  await evaluate("window.__longNameFixture = ['.monthly-student h3', '.monthly-detail h2', '.student-calendar-legend'].map(selector => { const element = document.querySelector(selector); const text = element.textContent; element.textContent = 'X'.repeat(120); return { element, text }; }); undefined");
+  assert.ok((await evaluate("document.documentElement.scrollWidth")) <= 390, 'Long unbroken student names must not overflow mobile');
+  await evaluate("window.__longNameFixture.forEach(({ element, text }) => { element.textContent = text }); delete window.__longNameFixture; document.querySelector('.monthly-detail').scrollIntoView({ block: 'start' })");
+  await assertCalendar(report.students[1]);
   const detailMobile = await send('Page.captureScreenshot', { format: 'png', captureBeyondViewport: false });
   await writeFile(resolve('outputs/student-detail-mobile.png'), Buffer.from(detailMobile.data, 'base64'));
   const mobile = await send("Page.captureScreenshot", { format: "png", captureBeyondViewport: true });

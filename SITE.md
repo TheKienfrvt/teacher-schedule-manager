@@ -1,7 +1,7 @@
 # Bông trên ChatGPT Sites
 
 - Site đang chạy: https://bong.cocoa-ape-5096.chatgpt.site
-- Phiên bản đã xuất bản: **7** (22/11/2026), mã nguồn commit `efd1808e2c6b277498ee75daaa61481d5b00bdef`.
+- Phiên bản đã xuất bản: **8** (22/11/2026), mã nguồn commit `5e6aee76bdb4af7afd56162e90990817dc42e868`.
 - Mã nguồn dễ xem trong dự án này: `site/`. Đây là bản sao của mã đã xuất bản; thư mục triển khai Git nằm ở `.sites/bong/`.
 - Bản ứng dụng Supabase local cũ đã được gỡ khỏi mã nguồn dự án.
 
@@ -12,6 +12,8 @@
 - `site/legacy/features/attendance/AttendancePanel.tsx`: chốt buổi học, giá riêng và điều chỉnh tiền.
 - `site/legacy/features/reports/MonthlyPage.tsx`: học phí tháng, thanh toán, XLSX/PDF và tải sao lưu.
 - `site/legacy/features/reports/report-export.ts`: xuất XLSX/PDF từ cùng dữ liệu báo cáo.
+- `site/legacy/domain/student-month-calendar.ts`: dựng lịch tháng theo ngày đã học và đúng ID học sinh, dùng chung cho màn hình và file xuất.
+- `site/legacy/features/reports/StudentMonthCalendar.tsx`: lịch tháng riêng trong bảng kê.
 - `site/legacy/domain/vnd-input.ts`: tự thêm dấu chấm hàng nghìn khi nhập VND.
 - `site/app/api/bong/route.ts`: API của ứng dụng.
 - `site/db/schema.ts`: định nghĩa bảng dữ liệu.
@@ -42,8 +44,10 @@ Các bảng cũ giữ nguyên số dòng qua lần phát hành v5. Bốn hồ s�
 ## Xem và xuất chi tiết học sinh
 
 1. Vào **Học phí**, chọn tháng cần xem.
-2. Tại thẻ của học sinh, bấm **Xem chi tiết**. Trang đưa tới bảng kê riêng của em, gồm buổi đã học, thời lượng, đơn giá, thành tiền, điều chỉnh và thanh toán.
-3. Bấm **Xuất Excel** hoặc **Xuất PDF** trong bảng kê. File chứa chi tiết của học sinh và tháng đang chọn.
+2. Tại thẻ của học sinh, bấm **Xem chi tiết**. Đầu bảng kê là lịch tháng thứ Hai–Chủ nhật; ngày đã học được tô hồng, kèm số buổi và giờ/tên của riêng em đó. Phía dưới có chi tiết thời lượng, đơn giá, thành tiền, điều chỉnh và thanh toán.
+3. Bấm **Xuất Excel** hoặc **Xuất PDF** trong bảng kê. Excel mở ở sheet **Lịch tháng**, tiếp theo là **Bảng kê**; PDF có trang lịch trước phần chi tiết. Cả hai lấy cùng dữ liệu học sinh và tháng đang chọn.
+
+Lịch chỉ đánh dấu các buổi đã chốt học theo ngày bắt đầu thực học ở Việt Nam. Trên điện thoại, ô ngày hiện số buổi gọn để giữ đủ bảy cột; phần chi tiết ở dưới vẫn hiện giờ học. Ngày nhiều buổi có hai dòng xem trước và số buổi còn lại; bảng kê giữ đủ các buổi.
 
 Khi đổi tháng, chọn lại học sinh để mở bảng kê mới. Theo yêu cầu ngày 22/11, nút tải bản sao lưu JSON đã được bỏ khỏi giao diện; khôi phục production không còn là điều kiện nghiệm thu của luồng báo cáo này.
 

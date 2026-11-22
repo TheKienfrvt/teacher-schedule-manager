@@ -1,14 +1,14 @@
 ﻿# TASKS — Danh sách việc theo thứ tự
 
-**Quy ước:** `[ ]` chưa nghiệm thu, `[x]` đã nghiệm thu và có bằng chứng trong [PROGRESS.md](PROGRESS.md). Mỗi task ghi kết quả có thể xem, cách kiểm tra và phụ thuộc. Site phiên bản 7 đã phát hành ngày 22/11/2026; phần kiểm tra cần đăng nhập trên URL thật vẫn mở.
+**Quy ước:** `[ ]` chưa nghiệm thu, `[x]` đã nghiệm thu và có bằng chứng trong [PROGRESS.md](PROGRESS.md). Mỗi task ghi kết quả có thể xem, cách kiểm tra và phụ thuộc. Site phiên bản 8 đã phát hành ngày 22/11/2026; phần kiểm tra cần đăng nhập trên URL thật vẫn mở.
 
 ## Trạng thái hiện tại — 22/11/2026
 
-**Điều chỉnh phạm vi theo người dùng:** Bỏ nút sao lưu JSON; Học phí chỉ cần chọn học sinh, xem chi tiết rồi xuất Excel/PDF của em đó. Bỏ yêu cầu nghiệm thu khôi phục production khỏi T-05.3; kết quả thử khôi phục trước đây được giữ như bằng chứng lịch sử.
+**Điều chỉnh phạm vi theo người dùng:** Bỏ nút sao lưu JSON; Học phí chọn học sinh, xem lịch tháng đánh dấu ngày đã học của riêng em và xuất cùng lịch/chi tiết ra Excel/PDF. Bỏ yêu cầu nghiệm thu khôi phục production khỏi T-05.3; kết quả thử khôi phục trước đây được giữ như bằng chứng lịch sử.
 
-**Local:** Giai đoạn 1–3 đã qua các kiểm thử đã ghi; 18/20 task giai đoạn 1–4 được đánh dấu nghiệm thu local. Giai đoạn 4 đã kiểm tra mẫu dữ liệu xuất chung, XLSX, PDF A4 và khôi phục mẫu mở rộng có lịch lặp/điều chỉnh/nhận/hoàn tiền; còn cần thử PDF trên điện thoại và chốt review bảo mật file theo phiên người dùng. Lịch cố định và xóa điểm danh có smoke local riêng. Nguồn v7 có 10/10 test qua cùng smoke chọn/xem/xuất riêng từng học sinh, TypeScript và build qua ngày 22/11.
+**Local:** Giai đoạn 1–3 đã qua các kiểm thử đã ghi; 18/20 task giai đoạn 1–4 được đánh dấu nghiệm thu local. Giai đoạn 4 đã kiểm tra mẫu dữ liệu xuất chung, XLSX, PDF A4 và khôi phục mẫu mở rộng có lịch lặp/điều chỉnh/nhận/hoàn tiền; còn cần thử PDF trên điện thoại và chốt review bảo mật file theo phiên người dùng. Lịch cố định và xóa điểm danh có smoke local riêng. Nguồn v8 có 17/17 test qua, lịch tháng riêng cùng file xuất đã kiểm Chrome desktop/390px và render PDF; TypeScript/build qua ngày 22/11.
 
-**Online:** Site Bông phiên bản 7 đã phát hành với luồng chọn học sinh → xem chi tiết → xuất Excel/PDF, đã bỏ nút JSON. Quyền chia sẻ vẫn riêng tư. Chưa đánh dấu xong T-05.1–T-05.3 vì thiếu kiểm tra thao tác bằng phiên ChatGPT thật trên bản mới. Chi tiết ở [PROGRESS.md](PROGRESS.md).
+**Online:** Site Bông phiên bản 8 đã phát hành với luồng chọn học sinh → xem lịch tháng/chi tiết → xuất Excel/PDF có cùng lịch, đã bỏ nút JSON. Quyền chia sẻ vẫn riêng tư. Chưa đánh dấu xong T-05.1–T-05.3 vì thiếu kiểm tra thao tác bằng phiên ChatGPT thật trên bản mới. Chi tiết ở [PROGRESS.md](PROGRESS.md).
 
 **Còn mở:** Người dùng chưa thử được hai tài khoản và PDF trên điện thoại. T-04.3/T-04.5 và T-05.1–T-05.3 vẫn mở cho các tiêu chí tương ứng; khôi phục production đã rút khỏi phạm vi theo yêu cầu mới. [Bảng bằng chứng v6](../docs/nghiem-thu-bong-v6-2026-11-22.md).
 
@@ -51,7 +51,7 @@ Theo xác nhận mới của người dùng, **toàn bộ bản online chỉ dù
 
 Đã chia 20 task giai đoạn 1–4 thành **15 phiên** trong [kế hoạch phiên 10/11/2026](../docs/superpowers/plans/2026-11-10-cac-phien-giai-doan-1-4.md). Phase 1 có 4 phiên (sửa nền, Auth/học sinh, lịch, review); phase 2 có 3 phiên (chốt tiền, hủy/bù, review); phase 3 có 4 phiên (giao dịch, báo cáo, giao diện thanh toán, review); phase 4 có 4 phiên (mẫu xuất/XLSX, PDF, khôi phục, review). Mỗi phiên chỉ cập nhật các task gốc khi đã đạt tiêu chí.
 
-**Điểm dừng hiện tại:** Mốc chờ duyệt trước phase 3 đã được yêu cầu mới thay thế. Phase 3 đã kiểm local; bản online v7 cần nghiệm thu bằng tài khoản thật.
+**Điểm dừng hiện tại:** Mốc chờ duyệt trước phase 3 đã được yêu cầu mới thay thế. Phase 3 đã kiểm local; bản online v8 cần nghiệm thu bằng tài khoản thật.
 
 ## Giai đoạn 0 — Chốt tài liệu và quy tắc
 
