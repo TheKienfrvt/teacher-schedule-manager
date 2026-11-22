@@ -1,5 +1,11 @@
 # PROGRESS — Nhật ký tiến độ
 
+## Kiểm tra tiếp bản online — 22/11/2026
+
+- Công cụ Sites xác nhận Bông vẫn ở phiên bản 5 tại `https://bong.cocoa-ape-5096.chatgpt.site`, quyền truy cập `custom` với một người xem ngoài; D1 production hiện có đủ tám bảng, gồm `payments` và `weekly_rules`.
+- Truy cập không có phiên ChatGPT tới trang chủ và gọi `POST /api/bong` đều trả HTTP 401. Mã nguồn bản đã phát hành có điều hướng **Học phí**, danh sách lịch cố định trong **Học sinh**, và API lấy `userId` từ phiên ChatGPT để giới hạn truy vấn; đây là kiểm tra mã nguồn, chưa chứng minh hành vi của phiên đăng nhập trên production.
+- Phiên công cụ này không có trình duyệt đăng nhập ChatGPT để kiểm tra trực tiếp giao diện và dữ liệu của hai tài khoản. Vì vậy mục nghiệm thu cuối của Task 3 trong kế hoạch phát hành và T-05.1–T-05.3 vẫn để mở. Chưa tạo hoặc sửa dữ liệu production.
+
 ## Phát hành Site phiên bản 5 — 21/11/2026
 
 - Đã đồng bộ bản `site/` vào nguồn triển khai `.sites/bong/`, commit `ecdab34c0e5e438e4d26f2cc641159cc6949385b`. ChatGPT Sites phát hành phiên bản **5**, deployment `appgdep_6b0191a9f61c8191925e86e4a31308f2` báo `succeeded` tại https://bong.cocoa-ape-5096.chatgpt.site. Quyền truy cập vẫn là `custom`, có một người xem ngoài.
