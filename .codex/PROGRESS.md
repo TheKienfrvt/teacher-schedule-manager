@@ -1,5 +1,16 @@
 # PROGRESS — Nhật ký tiến độ
 
+## Nghiệm thu tiếp theo theo kế hoạch — 22/11/2026
+
+- Sites xác nhận Bông vẫn ở **v6**, URL cũ, quyền `custom` và một người xem ngoài. Trang chủ/API không đăng nhập đều HTTP 401; gửi cookie thử local `__sites_local_auth=1` lên production vẫn 401.
+- Đọc đủ tám bảng D1 hiện có: 4 học sinh, 4 giá, 4 buổi, 4 dòng tham gia, 1 điều chỉnh, 15 audit; thanh toán và quy tắc lặp đều 0 dòng. Hai chủ dữ liệu có 3/1 học sinh. Kiểm 14 liên kết theo khóa và chủ dữ liệu không có mồ côi hoặc sai chủ; đây là kiểm tra dữ liệu qua công cụ quản trị, chưa thay thế nghiệm thu API bằng hai phiên người dùng.
+- Trên checkout nguồn v6 `.sites/bong/`, `node --test` chạy lại **10/10 qua**, exit 0. Đối chiếu smoke lịch lặp/xóa điểm danh với spec xác nhận đã có các assertion cần thiết; dùng lại bằng chứng smoke exit 0 đã ghi vì mã ứng dụng không đổi.
+- Thêm mẫu giả `docs/fixtures/backup-weekly-sample.json`; chạy script khôi phục thật trên D1 local riêng `outputs/restore-1795348804128`. Cả tám bảng khớp mọi trường của mẫu sau đổi chủ dữ liệu, không có lỗi khóa ngoại; giữ ngày ngừng lịch và dấu xóa của một buổi lặp. Đọc lại D1 và tạo snapshot cho 2 buổi/150 phút: tiền gốc 250.000đ, điều chỉnh −20.000đ, nhận 150.000đ, hoàn 10.000đ, phải thu **230.000đ**, nhận ròng **140.000đ**, còn **90.000đ**.
+- Đọc lại XLSX/PDF mẫu mở rộng hiện có: ô tổng Excel là số, PDF giữ chữ Việt/ngày Việt Nam và cùng tổng 230.000đ/140.000đ/90.000đ; đã xem lại ảnh A4. Một lệnh kiểm ban đầu thất bại vì PowerShell đổi chữ Việt trong script truyền qua pipe thành dấu `?`; xác nhận nguyên nhân rồi chạy script UTF-8 từ file và kiểm tra qua. Không phải lỗi dữ liệu file xuất.
+- Người dùng trả lời **“Chưa thử được”** cho kiểm tra hai tài khoản trên Site thật và PDF trên điện thoại. Giữ mở T-04.3, T-04.5, T-05.1–T-05.3. Khôi phục production cũng chưa có công cụ/quy trình được nghiệm thu; không dùng migration để nhập dữ liệu sao lưu.
+- T-05.4 đã đánh giá: lịch lặp đã có; PWA và đồng bộ khi mất mạng là tùy chọn khi có nhu cầu riêng. Không sửa mã ứng dụng hoặc phát hành mới. [Báo cáo nghiệm thu và cách chạy lại mẫu khôi phục](../docs/nghiem-thu-bong-v6-2026-11-22.md).
+- Review độc lập phát hiện assertion lịch cũ chỉ so ID nên chưa chứng minh được không có buổi mới cùng ngày/giờ. Đã thêm `scripts/verify-weekly-acceptance.mjs` và chạy trên preview Vite/D1 riêng: **exit 0**, không trùng theo học sinh/giờ hoặc quy tắc/ngày, không tạo lại dưới ID khác sau xóa, tiền dự kiến 0đ, ngừng đúng ngày và buổi 23:30 kết thúc 00:30 hôm sau. Lần thử đầu qua Worker build trả 401 do cookie local chỉ có ở middleware Vite; chuyển sang đúng preview thì qua. Reviewer cũng đọc độc lập bản khôi phục local và xác nhận tám bảng khớp mọi trường, 0 lỗi khóa ngoại.
+
 ## Xuất báo cáo và phát hành phiên bản 6 — 22/11/2026
 
 - Render PDF mẫu bằng Poppler và duyệt trang A4: tên, ghi chú tiếng Việt, ngày học, thanh toán và tổng tiền rõ, không chồng hoặc cắt chữ. Phát hiện ngày thanh toán còn dạng `YYYY-MM-DD`; đã sửa màn hình, XLSX và PDF sang `DD/MM/YYYY`. Test XLSX mới thất bại trước sửa và qua sau sửa.
@@ -116,7 +127,7 @@ Các tài liệu đã phản ánh bốn điểm người dùng chú thích: **ch
 
 Đã kiểm tra sự hiện diện của cả sáu file, rà lại các quy tắc trên giữa PRD/kiến trúc/thiết kế/task và kiểm tra các hàng bảng Markdown không bị thiếu dấu `|` cuối dòng. Đây là kiểm tra tài liệu, **không phải kiểm thử ứng dụng**.
 
-## Đang chờ/chưa làm
+## Đang chờ/chưa làm — mốc lịch sử trước phát hành
 
 - Giai đoạn 3–4 chờ cổng duyệt sau review giai đoạn 2; giai đoạn 5 (phát hành) chưa được giao. Chưa có bản xuất file hay triển khai.
 
@@ -144,5 +155,5 @@ Các tài liệu đã phản ánh bốn điểm người dùng chú thích: **ch
 
 ## Bước tiếp theo
 
-1. Nghiệm thu v5 trên URL thật bằng phiên ChatGPT của chủ Site và người xem được mời: Học phí, lịch cố định, xóa điểm danh, xuất file và tải lại dữ liệu.
-2. Duyệt trực quan PDF và thử trên điện thoại vật lý; khi có dữ liệu lớn, đo truy vấn và phân trang nếu cần.
+1. Nghiệm thu v6 trên URL thật bằng phiên ChatGPT của chủ Site và người xem được mời: Học phí, lịch cố định, xóa điểm danh, xuất file và tải lại dữ liệu. Người dùng chưa thử được hai tài khoản trong phiên 22/11.
+2. Thử tải/mở PDF trên điện thoại vật lý; phần A4 đã render và duyệt. Khôi phục production chưa có quy trình được nghiệm thu; hiện chỉ có khôi phục local riêng.

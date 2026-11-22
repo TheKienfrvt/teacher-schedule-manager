@@ -50,6 +50,10 @@ node scripts/restore-backup.mjs <duong-dan-file-sao-luu.json> <user-id-local>
 
 Script tạo database mới trong `outputs/restore-*`; không ghi vào D1 production. Đã thử với `scripts/fixtures/backup-sample.json`: 1 học sinh, 1 buổi, phải thu 150.000đ và đã nhận 100.000đ sau khôi phục. Chưa có thao tác khôi phục production tự động.
 
+Ngày 22/11 đã khôi phục thêm [mẫu có lịch lặp và thanh toán](docs/fixtures/backup-weekly-sample.json) trên nguồn triển khai v6 vào D1 local riêng: giữ đủ quy tắc, ngày ngừng, buổi lặp đã xóa, điều chỉnh và nhận/hoàn tiền. Hai buổi/150 phút cho phải thu 230.000đ, nhận ròng 140.000đ, còn 90.000đ; không có lỗi khóa ngoại. [Lệnh chạy lại và kết quả chi tiết](docs/nghiem-thu-bong-v6-2026-11-22.md).
+
 ## Nghiệm thu còn mở
 
 Đăng nhập trên URL thật bằng hai tài khoản, thử trang Học phí, lịch cố định, xóa điểm danh, tải file và tải lại để xác nhận dữ liệu còn. Bản local đã qua kiểm thử; PDF mẫu đã render và duyệt trực quan trên A4 với chữ tiếng Việt và tổng tiền đúng. Chưa thử PDF trên điện thoại vật lý.
+
+Trong lần nghiệm thu 22/11, người dùng chưa thử được hai tài khoản và PDF trên điện thoại nên các mục này vẫn mở. Cần chốt thêm cách phục hồi production: hiện có xuất JSON và khôi phục local riêng; chưa có chức năng nhập lại hoặc quy trình phục hồi production đã nghiệm thu.

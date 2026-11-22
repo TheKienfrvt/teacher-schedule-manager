@@ -2,11 +2,13 @@
 
 **Quy ước:** `[ ]` chưa nghiệm thu, `[x]` đã nghiệm thu và có bằng chứng trong [PROGRESS.md](PROGRESS.md). Mỗi task ghi kết quả có thể xem, cách kiểm tra và phụ thuộc. Site phiên bản 6 đã phát hành ngày 22/11/2026; phần kiểm tra cần đăng nhập trên URL thật vẫn mở.
 
-## Trạng thái hiện tại — 21/11/2026
+## Trạng thái hiện tại — 22/11/2026
 
-**Local:** Giai đoạn 1–3 đã qua các kiểm thử đã ghi; 18/20 task giai đoạn 1–4 được đánh dấu nghiệm thu local. Giai đoạn 4 đã kiểm tra mẫu dữ liệu xuất chung, XLSX và khôi phục mẫu; còn cần thử PDF trên điện thoại và review tổng thể. Lịch cố định và xóa điểm danh có smoke local riêng.
+**Local:** Giai đoạn 1–3 đã qua các kiểm thử đã ghi; 18/20 task giai đoạn 1–4 được đánh dấu nghiệm thu local. Giai đoạn 4 đã kiểm tra mẫu dữ liệu xuất chung, XLSX, PDF A4 và khôi phục mẫu mở rộng có lịch lặp/điều chỉnh/nhận/hoàn tiền; còn cần thử PDF trên điện thoại và chốt review bảo mật file theo phiên người dùng. Lịch cố định và xóa điểm danh có smoke local riêng. Test nguồn v6 chạy lại 10/10 qua ngày 22/11.
 
 **Online:** Site Bông phiên bản 6 đã phát hành với 8 bảng D1; quyền chia sẻ vẫn riêng tư. Chưa đánh dấu xong T-05.1–T-05.3 vì thiếu kiểm tra thao tác bằng phiên ChatGPT thật trên bản mới. Chi tiết ở [PROGRESS.md](PROGRESS.md).
+
+**Còn mở:** Người dùng chưa thử được hai tài khoản và PDF trên điện thoại; khôi phục hiện mới có công cụ local, chưa nghiệm thu phục hồi production. T-04.3/T-04.5 và T-05.1–T-05.3 vẫn mở. [Bảng bằng chứng mới nhất](../docs/nghiem-thu-bong-v6-2026-11-22.md).
 
 ## Đổi hướng phát hành — 15/11/2026
 
@@ -94,7 +96,7 @@ Theo xác nhận mới của người dùng, **toàn bộ bản online chỉ dù
 - [ ] **T-05.1 — Chuyển bản pilot sang Sites.** Dùng Sites D1 cho học sinh/đơn giá, lịch nhóm, thực học, tiền và audit; dùng đăng nhập ChatGPT, xác minh chủ dữ liệu ở mọi API. Giữ quy tắc tiền/thời gian đã review, có migration D1 và kiểm thử dữ liệu hai tài khoản. Không dùng Supabase online. Phụ thuộc: T-02.4.
 - [ ] **T-05.2 — Đưa bản dùng thử lên ChatGPT Sites.** Chỉ mở các chức năng đã review; ẩn phần tổng kết/thanh toán còn đang làm. Build và phát hành Site riêng tư. Kiểm tra đăng nhập, học sinh, lịch, chốt từng em, đăng xuất, dữ liệu còn sau tải lại, và cô lập hai tài khoản trên URL thật; ghi URL và kết quả trong `PROGRESS.md`. Phụ thuộc: T-05.1. Chỉ đánh dấu xong khi Site chạy online với D1.
 - [ ] **T-05.3 — Nâng bản online lên đủ chức năng.** Sau review giai đoạn 3–4, cập nhật cùng Site; kiểm tra thanh toán, tổng kết tháng, XLSX/PDF, dữ liệu và khôi phục trên môi trường phát hành. Phụ thuộc: T-03.4, T-04.5 và T-05.2.
-- [ ] **T-05.4 — Đánh giá mở rộng.** Xem nhu cầu PWA, lịch lặp và đồng bộ khi mất mạng; tạo task riêng khi có nhu cầu. Phụ thuộc: T-05.2.
+- [x] **T-05.4 — Đánh giá mở rộng.** Đã đánh giá ngày 22/11/2026: lịch lặp đã có; chưa có nhu cầu cụ thể cho PWA và đồng bộ khi mất mạng, ghi nhận là tùy chọn cho lần nâng cấp sau. Tạo task xây dựng riêng khi có nhu cầu. Việc đánh giá được thực hiện sớm trong đợt nghiệm thu; triển khai mở rộng sau T-05.2. Bằng chứng: `docs/nghiem-thu-bong-v6-2026-11-22.md`.
 
 ## Quy tắc cập nhật task
 

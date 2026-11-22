@@ -10,6 +10,8 @@
 
 **Spec:** `docs/superpowers/plans/2026-11-15-hoan-thien-bong-site.md`; `docs/superpowers/specs/2026-11-16-lich-lap-va-xoa-diem-danh-design.md`.
 
+**Cập nhật nghiệm thu 22/11/2026:** Site đã ở v6. Test nguồn phát hành chạy lại 10/10 qua; khôi phục mẫu có lịch lặp/điều chỉnh/nhận/hoàn tiền vào D1 local riêng đã qua, tổng 230.000đ/140.000đ/90.000đ. Người dùng chưa thử được hai tài khoản và điện thoại nên mục cuối Task 3 vẫn mở. Khôi phục production chưa được nghiệm thu. Xem `docs/nghiem-thu-bong-v6-2026-11-22.md`; các mô tả checkout chưa commit phía dưới là bối cảnh khi lập kế hoạch ngày 21/11.
+
 ## Global Constraints
 
 - Site hiện có: project ID từ `site/.openai/hosting.json`; giữ URL và chế độ truy cập `custom` riêng tư.

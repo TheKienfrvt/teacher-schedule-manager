@@ -1,0 +1,35 @@
+{
+  "format": "bong-backup-v1",
+  "exportedAt": "2026-11-22T00:00:00.000Z",
+  "tables": {
+    "students": [
+      { "id": "sample-student", "user_id": "sample-original", "name": "An Mẫu", "contact": null, "notes": "Dữ liệu giả để kiểm tra khôi phục", "archived_at": null, "created_at": "2026-11-01T00:00:00.000Z" }
+    ],
+    "rate_history": [
+      { "id": "sample-rate", "user_id": "sample-original", "student_id": "sample-student", "effective_from": "2026-11-01", "rate_vnd_per_hour": 100000, "created_at": "2026-11-01T00:00:00.000Z" }
+    ],
+    "weekly_rules": [
+      { "id": "sample-weekly", "user_id": "sample-original", "student_id": "sample-student", "weekday": 1, "local_time": "18:00", "minutes": 60, "mode": "in_person", "start_date": "2026-11-16", "end_date": "2026-11-29", "created_at": "2026-11-01T00:00:00.000Z" }
+    ],
+    "sessions": [
+      { "id": "sample-session-1", "user_id": "sample-original", "planned_start_at": "2026-11-15T11:00:00.000Z", "planned_end_at": "2026-11-15T12:30:00.000Z", "planned_minutes": 90, "mode": "online", "location": null, "meeting_url": null, "notes": "Ôn tiếng Việt", "weekly_rule_id": null, "recurrence_date": null, "deleted_at": null, "created_at": "2026-11-01T00:00:00.000Z" },
+      { "id": "sample-session-2", "user_id": "sample-original", "planned_start_at": "2026-11-16T11:00:00.000Z", "planned_end_at": "2026-11-16T12:00:00.000Z", "planned_minutes": 60, "mode": "in_person", "location": null, "meeting_url": null, "notes": "Ôn toán", "weekly_rule_id": "sample-weekly", "recurrence_date": "2026-11-16", "deleted_at": null, "created_at": "2026-11-01T00:00:00.000Z" },
+      { "id": "sample-session-deleted", "user_id": "sample-original", "planned_start_at": "2026-11-23T11:00:00.000Z", "planned_end_at": "2026-11-23T12:00:00.000Z", "planned_minutes": 60, "mode": "in_person", "location": null, "meeting_url": null, "notes": null, "weekly_rule_id": "sample-weekly", "recurrence_date": "2026-11-23", "deleted_at": "2026-11-22T00:00:00.000Z", "created_at": "2026-11-01T00:00:00.000Z" }
+    ],
+    "session_students": [
+      { "id": "sample-attendance-1", "user_id": "sample-original", "session_id": "sample-session-1", "student_id": "sample-student", "status": "completed", "actual_start_at": "2026-11-15T11:00:00.000Z", "actual_minutes": 90, "rate_snapshot_vnd_per_hour": 100000, "charge_vnd": 150000, "makeup_for_id": null, "created_at": "2026-11-01T00:00:00.000Z" },
+      { "id": "sample-attendance-2", "user_id": "sample-original", "session_id": "sample-session-2", "student_id": "sample-student", "status": "completed", "actual_start_at": "2026-11-16T11:00:00.000Z", "actual_minutes": 60, "rate_snapshot_vnd_per_hour": 100000, "charge_vnd": 100000, "makeup_for_id": null, "created_at": "2026-11-01T00:00:00.000Z" },
+      { "id": "sample-attendance-deleted", "user_id": "sample-original", "session_id": "sample-session-deleted", "student_id": "sample-student", "status": "scheduled", "actual_start_at": null, "actual_minutes": null, "rate_snapshot_vnd_per_hour": null, "charge_vnd": 0, "makeup_for_id": null, "created_at": "2026-11-01T00:00:00.000Z" }
+    ],
+    "fee_adjustments": [
+      { "id": "sample-adjustment", "user_id": "sample-original", "student_id": "sample-student", "session_student_id": "sample-attendance-1", "amount_vnd": -20000, "reason": "Giảm học phí", "kind": "manual", "period_month": "2026-11-01", "created_at": "2026-11-16T00:00:00.000Z" }
+    ],
+    "payments": [
+      { "id": "sample-receipt", "user_id": "sample-original", "student_id": "sample-student", "period_month": "2026-11-01", "kind": "received", "amount_vnd": 150000, "paid_on": "2026-11-16", "method": "Chuyển khoản", "note": null, "created_at": "2026-11-16T00:00:00.000Z" },
+      { "id": "sample-refund", "user_id": "sample-original", "student_id": "sample-student", "period_month": "2026-11-01", "kind": "refund", "amount_vnd": 10000, "paid_on": "2026-11-17", "method": null, "note": "Trả dư", "created_at": "2026-11-17T00:00:00.000Z" }
+    ],
+    "audit_events": [
+      { "id": "sample-audit", "user_id": "sample-original", "entity_type": "sessions", "entity_id": "sample-session-deleted", "action": "delete", "detail_json": "{\"sample\":true}", "created_at": "2026-11-22T00:00:00.000Z" }
+    ]
+  }
+}
