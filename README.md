@@ -6,4 +6,6 @@
 
 Mở thư mục `D:\Bong\site` để xem bản mã nguồn đã xuất bản. Thư mục Git dùng để triển khai ở `D:\Bong\.sites\bong`; sửa file local sẽ không tự cập nhật Site online. Xem [SITE.md](SITE.md) để biết vị trí giao diện, API, schema và cách xem database.
 
+Xem [luồng xử lý và mô hình database](docs/luong-xu-ly-va-database.md) để theo dõi các bước từ đăng nhập, đặt lịch, điểm danh đến báo cáo và các quan hệ D1.
+
 Bản Supabase local cũ đã ngừng sử dụng. Tài liệu lịch sử trong `.codex/` và `docs/` ghi lại quá trình phát triển, không phải hướng dẫn chạy phiên bản hiện tại.
