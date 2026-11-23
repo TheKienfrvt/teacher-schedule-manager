@@ -1,6 +1,6 @@
 # Bông — luồng xử lý và cơ sở dữ liệu
 
-**Phạm vi:** mã nguồn ChatGPT Sites phiên bản 6, ngày 22/11/2026. Các sơ đồ mô tả cách ứng dụng hiện xử lý dữ liệu; nghiệm thu thao tác bằng hai tài khoản trên Site thật vẫn đang mở.
+**Phạm vi:** mã nguồn ChatGPT Sites phiên bản 9, ngày 23/11/2026. Các sơ đồ mô tả cách ứng dụng hiện xử lý dữ liệu; nghiệm thu thao tác bằng hai tài khoản trên Site thật vẫn đang mở.
 
 **Nguồn đối chiếu:** [PRD](../.codex/PRD.md), [thiết kế lịch lặp và xóa điểm danh](superpowers/specs/2026-11-16-lich-lap-va-xoa-diem-danh-design.md), [hướng dẫn Site](../SITE.md), [D1 schema](../site/db/schema.ts), [API](../site/app/api/bong/route.ts) và [snapshot báo cáo](../site/legacy/domain/monthly-snapshot.ts). Sơ đồ Supabase trong [ARCHITECTURE.md](../.codex/ARCHITECTURE.md) là tài liệu của giai đoạn cũ; bản hiện tại dùng Sites D1.
 
@@ -140,7 +140,7 @@ sequenceDiagram
     GV->>UI: Chọn Xem chi tiết của một học sinh
     UI->>Month: period và các buổi đã học của em
     Month-->>UI: Các tuần thứ Hai–Chủ nhật, nhóm ngày Việt Nam
-    UI-->>GV: Mở bảng kê riêng, tô ngày đã học trong lịch tháng
+    UI-->>GV: Lịch riêng có giờ, thời lượng, tiền từng ca và tổng tháng
 
     opt Ghi nhận tiền hoặc hoàn tiền
         GV->>UI: Nhập số tiền, ngày, loại giao dịch
@@ -158,7 +158,7 @@ sequenceDiagram
     end
 ```
 
-Tháng của buổi học dựa vào `actual_start_at` theo `Asia/Ho_Chi_Minh`. Chỉ dòng `completed` tạo học phí và ngày được đánh dấu trên lịch bảng kê. Hàm dựng lịch lọc theo ID em đang xem, không trộn em khác học cùng ngày hoặc trùng tên. Excel có sheet Lịch tháng trước Bảng kê; PDF có trang lịch trước chi tiết. Khoản `fee_adjustments` loại `manual` tham gia tổng tiền; khoản `correction` giữ dấu vết khi sửa chốt. Khi đổi tháng, đóng bảng kê cũ để chọn lại. Theo yêu cầu ngày 22/11/2026, giao diện báo cáo không còn nút sao lưu JSON.
+Tháng của buổi học dựa vào `actual_start_at` theo `Asia/Ho_Chi_Minh`. Chỉ dòng `completed` tạo học phí và ngày được đánh dấu trên lịch bảng kê. Hàm dựng lịch lọc theo ID em đang xem, không trộn em khác học cùng ngày hoặc trùng tên. Bản xem trước/PDF hiện mỗi ca với giờ bắt đầu–kết thúc, thời lượng thực tế và `chargeVnd` đã chốt; không tính lại tiền lúc xuất. Excel có sheet Lịch tháng trước Bảng kê; PDF chỉ một trang A4 HỌC PHÍ có tên học sinh/tháng, lịch từng ca và tổng số ca/giờ/học phí, không ghi tên giáo viên hoặc trang chi tiết thứ hai. Tổng học phí dùng `dueVnd` sau điều chỉnh, khoản điều chỉnh được ghi riêng nếu có. Khoản `fee_adjustments` loại `manual` tham gia tổng tiền; khoản `correction` giữ dấu vết khi sửa chốt. Khi đổi tháng, đóng bảng kê cũ để chọn lại. Theo yêu cầu ngày 22/11/2026, giao diện báo cáo không còn nút sao lưu JSON.
 
 ## 5. Mô hình cơ sở dữ liệu D1
 

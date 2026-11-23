@@ -1,5 +1,9 @@
 # Quyết định nghiệp vụ
 
+## 23/11/2026 — PDF học phí một trang và thông tin từng ca
+
+Người dùng yêu cầu bỏ tên giáo viên và trang chi tiết thứ hai khỏi PDF, chỉ giữ một trang A4 HỌC PHÍ có tên học sinh, tháng, lịch học và tổng tiền. Sau khi được hỏi về cách tính theo ca, người dùng xác nhận: “Giữ cách tính hiện tại, hiện tiền và thời gian từng ca trên lịch”. Vì vậy bản xem trước/PDF dùng tiền `chargeVnd` đã chốt, giờ bắt đầu–kết thúc và thời lượng thực tế của từng ca; không đổi sang mức giá cố định/ca. Hiện đủ mọi ca trong ngày và tổng số ca/tổng thời gian/học phí tháng. Học phí tháng là `dueVnd` sau điều chỉnh, khoản điều chỉnh được ghi riêng nếu có. Chi tiết thanh toán và đơn giá vẫn giữ trên màn hình/Excel. Quyết định này thay thế bố cục PDF hai trang và giới hạn hai ca xem trước ở mốc dưới.
+
 ## 22/11/2026 — Lịch tháng riêng trong bảng kê học sinh
 
 Theo hai ảnh tham chiếu, bảng kê riêng cần lịch cả tháng theo cột thứ Hai–Chủ nhật, tô các ngày học và chỉ hiện tên/giờ của học sinh đang xem. Dữ liệu đánh dấu lấy từ các buổi đã chốt học, theo ngày bắt đầu thực học tại Việt Nam; lịch dự kiến/nghỉ/hủy không thành ngày đã học. Lịch đứng trước phần chi tiết; Excel có sheet Lịch tháng đầu tiên và PDF có trang lịch đầu tiên, rồi đến bảng kê và số tiền. Nhiều buổi cùng ngày được gộp đếm; phần xem trước tối đa hai buổi và số còn lại, chi tiết giữ đủ mọi buổi.

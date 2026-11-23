@@ -1,6 +1,6 @@
 # Bông — lịch học và học phí
 
-Ứng dụng phiên bản 8 đang chạy trên [ChatGPT Sites](https://bong.cocoa-ape-5096.chatgpt.site), dùng đăng nhập ChatGPT và database D1 của Sites. Trong Học phí, chọn **Xem chi tiết** để xem lịch tháng đánh dấu ngày đã học của riêng học sinh, rồi **Xuất Excel/PDF** cùng lịch và bảng kê chi tiết. Xem [trạng thái nghiệm thu](.codex/PROGRESS.md).
+Ứng dụng phiên bản 9 đang chạy trên [ChatGPT Sites](https://bong.cocoa-ape-5096.chatgpt.site), dùng đăng nhập ChatGPT và database D1 của Sites. Trong Học phí, chọn **Xem chi tiết** để xem lịch tháng của riêng học sinh, có giờ, thời lượng và tiền từng ca cùng tổng ca/giờ/học phí. **Xuất PDF** tạo một trang A4, không có tên giáo viên; **Xuất Excel** giữ lịch và bảng kê chi tiết. Giữ nguyên cách tính tiền hiện tại. Xem [trạng thái nghiệm thu](.codex/PROGRESS.md).
 
 ## Mã nguồn
 

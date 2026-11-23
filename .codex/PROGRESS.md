@@ -1,5 +1,14 @@
 # PROGRESS — Nhật ký tiến độ
 
+## PDF học phí một trang và lịch từng ca — 23/11/2026
+
+- Theo yêu cầu mới, PDF chỉ một trang A4 với tiêu đề HỌC PHÍ, tên học sinh, tháng, lịch và tổng học phí; bỏ tên giáo viên khỏi tham số xuất/metadata, bỏ trang chi tiết thứ hai và phần tổng thanh toán cũ. Excel giữ hai sheet Lịch tháng/Bảng kê cùng dữ liệu chi tiết.
+- Người dùng xác nhận giữ cách tính tiền hiện tại. Bản xem trước và PDF hiện đủ từng ca với giờ bắt đầu–kết thúc theo Việt Nam, thời lượng thực tế và tiền `chargeVnd` đã chốt. Cuối lịch có tổng ca, tổng thời gian và học phí `dueVnd` sau điều chỉnh; điều chỉnh nếu có ghi riêng. Trên điện thoại vẫn hiện tiền/giờ/thời lượng từng ca bằng nhãn gọn, không giấu thông tin.
+- TDD: kiểm một trang thất bại trên PDF cũ hai trang; kiểm nhãn từng ca thất bại khi chưa có helper; sau sửa toàn bộ **22/22 test qua**, TypeScript exit 0. Test vị trí chữ phát hiện tên dài nhiều từ đẩy chữ ra ô; đã sửa cách co tên, phân bổ chiều cao tuần theo số ca và kiểm lại xanh. Ca 90 phút/200.000đ giữ tiền đã chốt, không tự nhân lại; kiểm cả giờ qua nửa đêm và tiền không tròn.
+- Chrome thật tại 1440px/390px kiểm chọn/chuyển học sinh, đổi tháng, tiền/giờ/thời lượng mọi ca khớp snapshot, không tràn ngang và tải XLSX/PDF đúng em/kỳ. Mẫu PDF thường, tên dài 119 ký tự/năm ca một ngày, tháng sáu hàng/rỗng và có điều chỉnh đều một trang; đã render/duyệt trực quan. Mẫu Bách Anh tháng 10/2026 có 10 ca × 2 giờ × 200.000đ, tổng **20 giờ và 2.000.000đ**, hiện đủ tiền/giờ từng ca. Lần smoke đầu sau đổi ngày bị timeout vì preview đã dừng; xác nhận không có server, khởi động lại đúng preview rồi chạy qua.
+- Review độc lập cuối không phát hiện lỗi ảnh hưởng yêu cầu; build Sites exit 0. Phát hành **v9**, nguồn `f7f2331d8894cc7eee6fa8381b3b0d77d5836221`, deployment `appgdep_6b03c3a690c08191a19ff45102cd15b1` báo **succeeded** tại https://bong.cocoa-ape-5096.chatgpt.site. Giữ quyền `custom` và một người xem ngoài, không đổi schema hoặc ghi dữ liệu thử production. Đã đồng bộ mã nguồn về `site/`.
+- Kiểm bằng hai phiên ChatGPT thật và điện thoại vật lý vẫn là các tiêu chí riêng chưa nghiệm thu; không dùng kết quả Chrome local để đánh dấu hoàn tất các mục đó.
+
 ## Lịch tháng riêng trong bảng kê — 22/11/2026
 
 - Theo hai ảnh tham chiếu, thêm lịch trọn tháng thứ Hai–Chủ nhật ở đầu bảng kê riêng. Chỉ tô ngày có buổi đã chốt học của đúng ID học sinh, theo ngày bắt đầu tại Việt Nam; hiện số buổi, giờ và tên của em. Giữ các ngày không học trong lưới, phần chi tiết và tổng tiền phía dưới.

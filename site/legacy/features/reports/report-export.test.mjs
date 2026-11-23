@@ -2,7 +2,7 @@ import assert from 'node:assert/strict'
 import { readFileSync } from 'node:fs'
 import { test } from 'node:test'
 import ExcelJS from 'exceljs'
-import { PDFDocument } from 'pdf-lib'
+import { PDFDocument, decodePDFRawStream } from 'pdf-lib'
 import { buildMonthlySnapshot } from '../../domain/monthly-snapshot.ts'
 import { createXlsx, createPdf } from './report-export.ts'
 
@@ -36,7 +36,7 @@ test('XLSX formats payment dates for Vietnamese readers', async () => {
 
 test('PDF embeds a Unicode font and creates an A4 page', async () => {
   const font = readFileSync(new URL('../../../public/fonts/NotoSans-Regular.ttf', import.meta.url))
-  const bytes = await createPdf(snapshot, snapshot.students[0], 'Cô giáo', font)
+  const bytes = await createPdf(snapshot, snapshot.students[0], font)
   const document = await PDFDocument.load(bytes)
   assert.ok(document.getPageCount() >= 1)
   assert.equal(Math.round(document.getPage(0).getWidth()), 595)
@@ -65,11 +65,56 @@ test('XLSX opens with a monthly calendar containing only the selected student', 
   assert.equal(detail.getRow(3).getCell(2).value, 'An')
 })
 
-test('PDF starts with the selected student calendar before the detailed statement', async () => {
+test('PDF is a single tuition calendar page without a second detailed statement', async () => {
   const font = readFileSync(new URL('../../../public/fonts/NotoSans-Regular.ttf', import.meta.url))
-  const document = await PDFDocument.load(await createPdf(snapshot, snapshot.students[0], 'Cô giáo', font))
-  assert.equal(document.getTitle(), 'Lịch học An - 11/2026')
-  assert.ok(document.getPageCount() >= 2)
+  const document = await PDFDocument.load(await createPdf(snapshot, snapshot.students[0], font))
+  assert.equal(document.getPageCount(), 1)
+  assert.equal(document.getTitle(), 'Học phí An - 11/2026')
+})
+
+test('PDF stays one page for long names, six calendar rows and multiple lessons per day', async () => {
+  const long = buildMonthlySnapshot('2026-11', [{ id: 'an', name: 'W'.repeat(120) }], Array.from({ length: 5 }, (_, i) => ({
+    id: `long-${i}`, studentId: 'an', startAt: `2026-11-15T${String(10 + i).padStart(2, '0')}:00:00.000Z`, minutes: 60, rateVndPerHour: 100000, chargeVnd: 100000, mode: 'online', notes: null, makeupForId: null,
+  })), [], [])
+  const font = readFileSync(new URL('../../../public/fonts/NotoSans-Regular.ttf', import.meta.url))
+  const document = await PDFDocument.load(await createPdf(long, long.students[0], font))
+  assert.equal(document.getPageCount(), 1)
+})
+
+test('PDF keeps an empty February on one page', async () => {
+  const empty = buildMonthlySnapshot('2027-02', [{ id: 'an', name: 'An' }], [], [], [])
+  const font = readFileSync(new URL('../../../public/fonts/NotoSans-Regular.ttf', import.meta.url))
+  const document = await PDFDocument.load(await createPdf(empty, empty.students[0], font))
+  assert.equal(document.getPageCount(), 1)
+})
+
+test('PDF keeps calendar text inside its cells with a long multiword name', async () => {
+  const name = Array(6).fill('W'.repeat(19)).join(' ')
+  const monthly = buildMonthlySnapshot('2026-11', [{ id: 'an', name }], Array.from({ length: 5 }, (_, i) => ({
+    id: `word-${i}`, studentId: 'an', startAt: `2026-11-15T${String(10 + i).padStart(2, '0')}:00:00.000Z`, minutes: 60, rateVndPerHour: 100000, chargeVnd: 100000, mode: 'online', notes: null, makeupForId: null,
+  })), [], [])
+  const font = readFileSync(new URL('../../../public/fonts/NotoSans-Regular.ttf', import.meta.url))
+  const document = await PDFDocument.load(await createPdf(monthly, monthly.students[0], font))
+  const streams = document.getPage(0).node.Contents()
+  const operations = Array.from({ length: streams.size() }, (_, index) => new TextDecoder().decode(decodePDFRawStream(document.context.lookup(streams.get(index))).decode())).join('\n')
+  let cell = null, cells = 0
+  for (const block of operations.split('\nQ\n')) {
+    const origin = block.match(/1 0 0 1 ([\d.-]+) ([\d.-]+) cm/)
+    const size = block.match(/0 ([\d.]+) l\n([\d.]+) [\d.]+ l/)
+    if (origin && size) {
+      cell = Number(size[2]) < 100 ? { bottom: Number(origin[2]), height: Number(size[1]) } : null
+      if (cell) cells++
+      continue
+    }
+    const position = block.match(/1 0 0 1 [\d.-]+ ([\d.-]+) Tm/)
+    const textSize = block.match(/ ([\d.]+) Tf/)
+    if (cell && position && textSize) {
+      const baseline = Number(position[1])
+      assert.ok(baseline >= cell.bottom + 1, 'Calendar text falls below its cell')
+      assert.ok(baseline + Number(textSize[1]) <= cell.bottom + cell.height - 1, 'Calendar text crosses the cell top')
+    }
+  }
+  assert.equal(cells, 30)
 })
 
 test('XLSX bounds calendar previews for long names and dense days without losing lesson details', async () => {

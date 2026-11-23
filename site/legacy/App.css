@@ -133,15 +133,25 @@ h2 { margin: 0; }
 .student-calendar-cell { min-width: 0; min-height: 100px; display: grid; align-content: start; gap: 7px; }
 .student-calendar-date { font-weight: 700; }
 .student-calendar-count { color: #883052; font-size: 12px; font-weight: 700; }
-.student-calendar-preview { display: grid; gap: 4px; min-width: 0; color: #744e60; font-size: 12px; }
-.student-calendar-preview span { white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.student-calendar-preview { display: grid; gap: 8px; min-width: 0; color: #744e60; font-size: 12px; }
+.student-calendar-session { min-width: 0; display: grid; gap: 3px; border-top: 1px solid #eed8e2; padding-top: 6px; }
+.student-calendar-time { font-size: 11px; font-weight: 600; }
+.student-calendar-charge-full, .student-calendar-charge-compact { color: #883052; font-weight: 700; }
+.student-calendar-duration-compact, .student-calendar-charge-compact { display: none; }
+.student-calendar-summary { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 10px; padding: 16px; margin-top: 12px; border-radius: 12px; background: #fff0f6; color: #883052; }
 @media (max-width: 720px) {
   .student-calendar-table { border-spacing: 3px; }
   .student-calendar-table td { padding: 5px 3px; border-radius: 8px; }
   .student-calendar-cell { min-height: 56px; gap: 8px; }
   .student-calendar-date { font-size: 13px; }
   .student-calendar-count { font-size: 11px; white-space: nowrap; }
-  .student-calendar-preview, .student-calendar-unit { display: none; }
+  .student-calendar-unit, .student-calendar-duration-full, .student-calendar-charge-full { display: none; }
+  .student-calendar-preview { display: grid; gap: 7px; font-size: 10px; }
+  .student-calendar-session { gap: 2px; padding-top: 4px; }
+  .student-calendar-time { font-size: 9px; }
+  .student-calendar-end { display: block; }
+  .student-calendar-duration-compact { display: block; }
+  .student-calendar-charge-compact { display: block; padding: 3px 1px; border-radius: 4px; background: #883052; color: white; font-size: 10px; overflow-wrap: anywhere; }
 }
 .report-export-actions { display: flex; gap: 8px; flex-wrap: wrap; margin: 14px 0; }
 .report-export-actions button { border: 1px solid #e7bbce; border-radius: 999px; background: #fff7fa; color: #883052; padding: 10px 16px; font-weight: 700; }

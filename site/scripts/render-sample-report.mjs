@@ -9,6 +9,6 @@ const snapshot = buildMonthlySnapshot('2026-11', [{ id: 'an', name: 'An Mẫu' }
 ])
 const student = snapshot.students[0]
 const font = readFileSync(new URL('../public/fonts/NotoSans-Regular.ttf', import.meta.url))
-writeFileSync(new URL('../outputs/sample-monthly.pdf', import.meta.url), await createPdf(snapshot, student, 'Cô Giáo Mẫu', font))
+writeFileSync(new URL('../outputs/sample-monthly.pdf', import.meta.url), await createPdf(snapshot, student, font))
 writeFileSync(new URL('../outputs/sample-monthly.xlsx', import.meta.url), await createXlsx(snapshot, student, 'Cô Giáo Mẫu'))
 console.log('sample export created: due 150000, received 100000, remaining 50000')

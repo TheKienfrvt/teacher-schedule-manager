@@ -54,12 +54,23 @@ try {
   assert.equal(await evaluate("!!document.querySelector('.monthly-detail')"), false, 'Choose a student before opening their statement');
   const report = await evaluate("(async () => { const response = await fetch('/api/bong', { method: 'POST', headers: { 'content-type': 'application/json' }, body: JSON.stringify({ action: 'reports.monthly', data: { period: document.querySelector('input[type=month]').value } }) }); return (await response.json()).data })()");
   const assertCalendar = async (student) => {
-    const calendar = await evaluate("({ weekdays: [...document.querySelectorAll('.student-calendar-table th')].map(cell => cell.textContent), days: document.querySelectorAll('.student-calendar-table td[data-date]').length, marked: [...document.querySelectorAll('.student-calendar-table td.has-lessons')].map(cell => ({ date: cell.dataset.date, labels: [...cell.querySelectorAll('.student-calendar-preview span[title]')].map(item => item.title) })) })");
+    const calendar = await evaluate("({ weekdays: [...document.querySelectorAll('.student-calendar-table th')].map(cell => cell.textContent), days: document.querySelectorAll('.student-calendar-table td[data-date]').length, marked: [...document.querySelectorAll('.student-calendar-table td.has-lessons')].map(cell => ({ date: cell.dataset.date, labels: [...cell.querySelectorAll('.student-calendar-session')].map(item => item.title) })), sessions: [...document.querySelectorAll('.student-calendar-session')].map(item => ({ id: item.dataset.sessionId, charge: Number(item.dataset.chargeVnd), minutes: Number(item.dataset.minutes), time: item.querySelector('.student-calendar-time').textContent, fullCharge: item.querySelector('.student-calendar-charge-full').textContent, visibleCharge: [...item.querySelectorAll('.student-calendar-charge-full, .student-calendar-charge-compact')].find(label => label.getClientRects().length)?.textContent, visibleDuration: [...item.querySelectorAll('.student-calendar-duration-full, .student-calendar-duration-compact')].find(label => label.getClientRects().length)?.textContent })) })");
     assert.deepEqual(calendar.weekdays, ['T2', 'T3', 'T4', 'T5', 'T6', 'T7', 'CN']);
     assert.equal(calendar.days, new Date(Number(report.period.slice(0, 4)), Number(report.period.slice(5, 7)), 0).getDate());
     const dates = [...new Set(student.lines.map(line => new Intl.DateTimeFormat('en-CA', { timeZone: 'Asia/Ho_Chi_Minh', year: 'numeric', month: '2-digit', day: '2-digit' }).format(new Date(line.startAt))))].sort();
     assert.deepEqual(calendar.marked.map(day => day.date), dates);
     for (const day of calendar.marked) for (const label of day.labels) assert.ok(label.endsWith(` · ${student.name}`));
+    assert.equal(calendar.sessions.length, student.lines.length, 'Every lesson must be shown as a session');
+    for (const session of calendar.sessions) {
+      const line = student.lines.find(item => item.id === session.id);
+      assert.ok(line);
+      assert.equal(session.charge, line.chargeVnd);
+      assert.equal(session.minutes, line.minutes);
+      assert.equal(session.fullCharge, `${new Intl.NumberFormat('vi-VN').format(line.chargeVnd)}đ`);
+      const clock = new Intl.DateTimeFormat('vi-VN', { timeZone: 'Asia/Ho_Chi_Minh', hour: '2-digit', minute: '2-digit', hourCycle: 'h23' });
+      assert.equal(session.time, `${clock.format(new Date(line.startAt))}–${clock.format(new Date(Date.parse(line.startAt) + line.minutes * 60000))}`);
+      assert.ok(session.visibleCharge && session.visibleDuration, 'Session money and duration must be visible on this viewport');
+    }
   };
   assert.ok(report.students.length >= 2, 'Browser fixture needs at least two students');
   await evaluate("document.querySelectorAll('.monthly-student button')[0].click()");
@@ -90,8 +101,8 @@ try {
   await evaluate("document.querySelectorAll('.report-export-actions button')[1].click()");
   const pdfName = await waitFor(async () => (await readdir(downloads)).find(name => name.endsWith('.pdf')));
   const pdf = await PDFDocument.load(await readFile(join(downloads, pdfName)));
-  assert.ok(pdf.getPageCount() >= 2);
-  assert.equal(pdf.getTitle(), `Lịch học ${report.students[1].name} - ${report.period.slice(5, 7)}/${report.period.slice(0, 4)}`);
+  assert.equal(pdf.getPageCount(), 1);
+  assert.equal(pdf.getTitle(), `Học phí ${report.students[1].name} - ${report.period.slice(5, 7)}/${report.period.slice(0, 4)}`);
   assert.equal(pdfName.replace(/\.pdf$/, ''), xlsxName.replace(/\.xlsx$/, ''), 'Both exports must target the same student and month');
   const changeMonth = async (period) => evaluate(`(() => { const input = document.querySelector('input[type=month]'); Object.getOwnPropertyDescriptor(HTMLInputElement.prototype, 'value').set.call(input, ${JSON.stringify(period)}); input.dispatchEvent(new Event('input', { bubbles: true })); input.dispatchEvent(new Event('change', { bubbles: true })); })()`);
   const otherPeriod = report.period === '2026-12' ? '2026-11' : '2026-12';

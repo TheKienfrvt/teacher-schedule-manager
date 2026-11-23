@@ -5,7 +5,9 @@
 
 **Cập nhật phạm vi 22/11/2026:** Người dùng yêu cầu bỏ bản sao lưu JSON khỏi giao diện. Luồng Học phí là chọn tháng → chọn “Xem chi tiết” của một học sinh → xem bảng kê và xuất Excel/PDF của đúng em đó. Khôi phục dữ liệu production không còn là điều kiện nghiệm thu cho yêu cầu báo cáo này.
 
-**Bổ sung cùng ngày:** Đầu bảng kê riêng hiển thị lịch trọn tháng, tuần từ thứ Hai đến Chủ nhật, tô ngày đã học và hiện số buổi/giờ/tên của riêng em đó. Excel/PDF có cùng lịch trước phần chi tiết. Ngày học tính theo giờ bắt đầu thực tế tại Việt Nam, không dùng ngày dự kiến hoặc tự đánh dấu buổi chưa chốt.
+**Bổ sung cùng ngày:** Đầu bảng kê riêng hiển thị lịch trọn tháng, tuần từ thứ Hai đến Chủ nhật, tô ngày đã học của riêng em đó. Ngày học tính theo giờ bắt đầu thực tế tại Việt Nam, không dùng ngày dự kiến hoặc tự đánh dấu buổi chưa chốt.
+
+**Cập nhật 23/11/2026:** Người dùng xác nhận giữ cách tính hiện tại và hiện tiền cùng thời gian từng ca trên lịch. Mỗi ca trong bản xem trước và PDF có giờ bắt đầu–kết thúc, thời lượng và `chargeVnd` đã chốt; cuối tháng có tổng số ca, tổng thời gian và học phí sau điều chỉnh (`dueVnd`). Khoản điều chỉnh nếu có được ghi riêng. PDF chỉ một trang A4, tiêu đề HỌC PHÍ, tên học sinh và tháng, bỏ tên giáo viên và trang chi tiết thứ hai. Chi tiết đơn giá/thanh toán vẫn có trên màn hình và Excel. Quy định này thay thế mẫu PDF ban đầu trong mục 7.
 
 ## 1. Sản phẩm và người dùng
 
@@ -72,7 +74,7 @@ Một mục lịch có thể chứa **một hoặc nhiều học sinh**. Các m�
 
 ## 7. Báo cáo tối thiểu
 
-Mỗi báo cáo của **một học sinh trong một tháng** có: tên giáo viên, tên học sinh, kỳ tháng/năm, ngày xuất; từng dòng gồm ngày học, giờ bắt đầu/kết thúc, phút, hình thức, đơn giá, thành tiền, ghi chú/dạy bù; cuối bảng gồm số lần học, tổng phút/giờ, tiền học, điều chỉnh, tổng phải thu, đã thu, còn phải thu và trạng thái thanh toán. Buổi học nhóm xuất hiện trong báo cáo từng em với **giá và thời lượng của em đó**.
+Mỗi báo cáo của **một học sinh trong một tháng** dùng giá và thời lượng của chính em đó, kể cả buổi học nhóm. Màn hình chi tiết và Excel giữ thông tin giáo viên/học sinh/kỳ, từng dòng ngày, giờ bắt đầu–kết thúc, phút, hình thức, đơn giá, thành tiền, ghi chú/dạy bù và tổng/điều chỉnh/thanh toán. PDF theo cập nhật 23/11 chỉ có một trang lịch HỌC PHÍ: tên học sinh, tháng, giờ/thời lượng/tiền từng ca và tổng ca/giờ/học phí; không ghi tên giáo viên hoặc chi tiết thanh toán.
 
 ## 8. Quyết định cần chốt trước phần tiền
 

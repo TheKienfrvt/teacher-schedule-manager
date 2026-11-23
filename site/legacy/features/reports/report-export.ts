@@ -1,8 +1,9 @@
 import ExcelJS from 'exceljs'
-import { PDFDocument, rgb, type PDFFont, type PDFPage } from 'pdf-lib'
+import { PDFDocument, rgb } from 'pdf-lib'
 import fontkit from '@pdf-lib/fontkit'
 import type { MonthlySnapshot, MonthlyStudentReport } from '../../domain/monthly-snapshot'
 import { buildStudentMonthCalendar, STUDENT_CALENDAR_WEEKDAYS } from '../../domain/student-month-calendar.ts'
+import { buildStudySessionLabel, formatStudyDuration } from '../../domain/study-session-labels.ts'
 
 const money = (value: number) => `${new Intl.NumberFormat('vi-VN').format(value)} đ`
 const vnDate = (value: string) => new Date(value).toLocaleDateString('vi-VN', { timeZone: 'Asia/Ho_Chi_Minh' })
@@ -100,20 +101,23 @@ export async function createXlsx(snapshot: MonthlySnapshot, student: MonthlyStud
   return new Uint8Array(result)
 }
 
-export async function createPdf(snapshot: MonthlySnapshot, student: MonthlyStudentReport, teacherName: string, fontBytes: Uint8Array): Promise<Uint8Array> {
+export async function createPdf(snapshot: MonthlySnapshot, student: MonthlyStudentReport, fontBytes: Uint8Array): Promise<Uint8Array> {
   const document = await PDFDocument.create()
-  document.setTitle(`Lịch học ${student.name} - ${snapshot.period.slice(5, 7)}/${snapshot.period.slice(0, 4)}`)
+  const studentName = student.name.replace(/\s+/g, ' ').trim()
+  const month = `${snapshot.period.slice(5, 7)}/${snapshot.period.slice(0, 4)}`
+  document.setTitle(`Học phí ${studentName} - ${month}`)
   document.registerFontkit(fontkit)
   const font = await document.embedFont(fontBytes, { subset: true })
   const ink = rgb(0.23, 0.17, 0.21)
   const accent = rgb(0.53, 0.19, 0.32)
+  const muted = rgb(0.49, 0.39, 0.44)
+  const pale = rgb(1, 0.95, 0.97)
   const calendar = buildStudentMonthCalendar(snapshot.period, student)
-  const width = 595.28, height = 841.89, left = 44, right = 44
-  let page: PDFPage = document.addPage([width, height])
-  let y = height - 48
-  function newPage() { page = document.addPage([width, height]); y = height - 48 }
+  const width = 595.28, height = 841.89, left = 40, right = 40
+  const contentWidth = width - left - right
+  const page = document.addPage([width, height])
   function wrap(value: string, size: number): string[] {
-    const maxWidth = width - left - right
+    const maxWidth = contentWidth
     const lines: string[] = []
     let current = ''
     for (const word of value.split(/\s+/)) {
@@ -132,78 +136,80 @@ export async function createPdf(snapshot: MonthlySnapshot, student: MonthlyStude
     if (current) lines.push(current)
     return lines.length ? lines : ['']
   }
-  function text(value: string, size = 10, bold = false) {
-    for (const line of wrap(value, size)) {
-      if (y < 58) newPage()
-      page.drawText(line, { x: left, y, size, font, color: bold ? accent : ink })
-      y -= size + 5
-    }
-  }
-  function gap(points = 8) { y -= points }
   function fit(value: string, size: number, maxWidth: number) {
     if (font.widthOfTextAtSize(value, size) <= maxWidth) return value
     const chars = [...value]
     while (chars.length && font.widthOfTextAtSize(`${chars.join('')}…`, size) > maxWidth) chars.pop()
     return `${chars.join('')}…`
   }
-  text('LỊCH HỌC THÁNG', 17, true)
-  text(`Học sinh: ${student.name}`, 11, true)
-  text(`Tháng ${snapshot.period.slice(5, 7)}/${snapshot.period.slice(0, 4)}  ·  Giáo viên: ${teacherName}`, 10)
-  gap()
-  const columnWidth = (width - left - right) / 7
-  const rowHeight = 68
-  for (const [index, label] of STUDENT_CALENDAR_WEEKDAYS.entries()) {
-    page.drawText(label, { x: left + index * columnWidth + (columnWidth - font.widthOfTextAtSize(label, 9)) / 2, y, size: 9, font, color: accent })
+  page.drawLine({ start: { x: left, y: height - 42 }, end: { x: width - right, y: height - 42 }, thickness: 1.5, color: accent })
+  page.drawText('HỌC PHÍ', { x: left, y: height - 80, size: 26, font, color: accent })
+  const monthLabel = `THÁNG ${month}`
+  const badgeWidth = font.widthOfTextAtSize(monthLabel, 10) + 28
+  const badgeX = width - right - badgeWidth
+  page.drawRectangle({ x: badgeX, y: height - 87, width: badgeWidth, height: 31, color: pale })
+  page.drawText(monthLabel, { x: badgeX + 14, y: height - 76, size: 10, font, color: accent })
+  page.drawText('HỌC SINH', { x: left, y: height - 115, size: 9, font, color: muted })
+  let nameSize = 16
+  let nameLines = wrap(studentName, nameSize)
+  while (nameLines.length > 4 && nameSize > 10) {
+    nameSize -= 0.5
+    nameLines = wrap(studentName, nameSize)
   }
-  y -= 14
-  const gridTop = y
+  const nameLeading = nameSize + 5
+  nameLines.forEach((line, index) => page.drawText(line, { x: left, y: height - 140 - index * nameLeading, size: nameSize, font, color: ink }))
+
+  const weekdayY = height - 140 - (nameLines.length - 1) * nameLeading - 32
+  const columnWidth = (contentWidth + 6) / 7
+  const cellWidth = columnWidth - 6
+  const gridTop = weekdayY - 16
+  const gridHeight = gridTop - 185
+  const weekLoads = calendar.weeks.map(week => Math.max(1, ...week.map(day => day?.lines.length ?? 0)))
+  const sessionStep = Math.min(30, (gridHeight - 32 * calendar.weeks.length) / weekLoads.reduce((sum, count) => sum + count, 0))
+  const extraHeight = (gridHeight - weekLoads.reduce((sum, count) => sum + 32 + count * sessionStep, 0)) / calendar.weeks.length
+  const rowHeights = weekLoads.map(count => 32 + count * sessionStep + extraHeight)
+  for (const [index, label] of STUDENT_CALENDAR_WEEKDAYS.entries()) {
+    page.drawText(label, { x: left + index * columnWidth + (cellWidth - font.widthOfTextAtSize(label, 9)) / 2, y: weekdayY, size: 9, font, color: muted })
+  }
   calendar.weeks.forEach((week, weekIndex) => week.forEach((day, dayIndex) => {
     if (!day) return
     const x = left + dayIndex * columnWidth
-    const top = gridTop - weekIndex * rowHeight
-    page.drawRectangle({ x, y: top - rowHeight + 4, width: columnWidth - 4, height: rowHeight - 4,
+    const rowHeight = rowHeights[weekIndex]
+    const top = gridTop - rowHeights.slice(0, weekIndex).reduce((sum, value) => sum + value, 0)
+    page.drawRectangle({ x, y: top - rowHeight + 6, width: cellWidth, height: rowHeight - 6,
       color: day.lines.length ? rgb(1, 0.92, 0.95) : rgb(1, 1, 1), borderColor: rgb(0.93, 0.85, 0.89), borderWidth: 0.6 })
-    page.drawText(String(day.day), { x: x + 5, y: top - 14, size: 10, font, color: ink })
+    page.drawText(String(day.day), { x: x + 7, y: top - 16, size: 10, font, color: day.lines.length ? accent : ink })
     if (!day.lines.length) return
-    page.drawText(`Đã học · ${day.lines.length} buổi`, { x: x + 5, y: top - 27, size: 7, font, color: accent })
-    day.lines.slice(0, 2).forEach((line, index) => page.drawText(fit(`${vnTime(line.startAt)} · ${student.name}`, 7, columnWidth - 14), {
-      x: x + 5, y: top - 40 - index * 11, size: 7, font, color: ink,
-    }))
-    if (day.lines.length > 2) page.drawText(`+${day.lines.length - 2} buổi nữa`, { x: x + 5, y: top - 61, size: 7, font, color: accent })
+    if (day.lines.length > 1) {
+      const count = fit(`${day.lines.length} ca`, 6.5, cellWidth - 29)
+      page.drawText(count, { x: x + cellWidth - 6 - font.widthOfTextAtSize(count, 6.5), y: top - 15, size: 6.5, font, color: accent })
+    }
+    day.lines.forEach((line, index) => {
+      const session = buildStudySessionLabel(line)
+      const sessionTop = top - 24 - index * sessionStep
+      const timeSize = Math.min(8, sessionStep * 0.28)
+      const durationSize = Math.min(7.2, sessionStep * 0.25)
+      const chargeSize = Math.min(10, sessionStep * 0.34)
+      for (const [text, y, color, maxSize] of [
+        [session.timeRange, sessionTop - timeSize, ink, timeSize],
+        [session.durationCompact, sessionTop - sessionStep / 3 - durationSize, muted, durationSize],
+        [session.charge, sessionTop - sessionStep * 2 / 3 - chargeSize, accent, chargeSize],
+      ] as const) {
+        let size = maxSize
+        while (font.widthOfTextAtSize(text, size) > cellWidth - 14) size *= 0.95
+        page.drawText(text, { x: x + 7, y, size, font, color })
+      }
+    })
   }))
-  y = gridTop - calendar.weeks.length * rowHeight - 12
-  text(`Ngày tô hồng: đã học  ·  ${calendar.attendedDayCount} ngày / ${calendar.lessonCount} buổi`, 9)
-  gap()
-  text(`Phải thu ${money(student.totals.dueVnd)}  ·  Đã thu ròng ${money(student.totals.paidVnd)}`, 10, true)
-  text(`Còn thu ${money(student.totals.remainingVnd)}`, 10, true)
-  newPage()
-  text('BẢNG KÊ HỌC PHÍ', 17, true)
-  text(`Tháng ${snapshot.period.slice(5, 7)}/${snapshot.period.slice(0, 4)}  ·  Ngày xuất ${vnDate(new Date().toISOString())}`, 10)
-  text(`Giáo viên: ${teacherName}  ·  Học sinh: ${student.name}`, 10)
-  gap()
-  text('BUỔI ĐÃ HỌC', 12, true)
-  if (student.lines.length === 0) text('Chưa có buổi đã học.')
-  for (const line of student.lines) {
-    const endAt = new Date(Date.parse(line.startAt) + line.minutes * 60_000).toISOString()
-    text(`${vnDate(line.startAt)}  ${vnTime(line.startAt)}–${vnTime(endAt)}  ·  ${line.minutes} phút  ·  ${line.mode === 'online' ? 'Online' : 'Trực tiếp'}`, 10, true)
-    text(`Đơn giá ${money(line.rateVndPerHour)}/giờ  ·  Thành tiền ${money(line.chargeVnd)}${line.makeupForId ? '  ·  Buổi bù' : ''}`)
-    if (line.notes) text(`Ghi chú: ${line.notes}`, 9)
-    gap(5)
-  }
-  gap()
-  text('ĐIỀU CHỈNH', 12, true)
-  if (student.adjustments.length === 0) text('Không có điều chỉnh.')
-  for (const item of student.adjustments) text(`${money(item.amountVnd)}${item.reason ? `  ·  ${item.reason}` : ''}`)
-  gap()
-  text('THANH TOÁN', 12, true)
-  if (student.payments.length === 0) text('Chưa ghi thanh toán.')
-  for (const item of student.payments) text(`${vnDate(item.paidOn)}  ·  ${item.kind === 'received' ? 'Đã nhận' : 'Đã hoàn'} ${money(item.amountVnd)}${item.method ? `  ·  ${item.method}` : ''}${item.note ? `  ·  ${item.note}` : ''}`)
-  gap()
-  text('TỔNG KẾT', 12, true)
-  text(`${student.totals.lessonCount} buổi  ·  ${student.totals.totalMinutes} phút`)
-  text(`Tiền học ${money(student.totals.tuitionVnd)}  ·  Điều chỉnh ${money(student.totals.adjustmentsVnd)}`)
-  text(`Phải thu ${money(student.totals.dueVnd)}  ·  Đã thu ròng ${money(student.totals.paidVnd)}`, 10, true)
-  text(`Còn thu ${money(student.totals.remainingVnd)}${student.totals.reconcileVnd ? `  ·  Cần đối soát ${money(student.totals.reconcileVnd)}` : ''}`, 10, true)
+  page.drawRectangle({ x: left, y: 66, width: contentWidth, height: 90, color: pale })
+  page.drawText('HỌC PHÍ THÁNG', { x: left + 18, y: 128, size: 10, font, color: muted })
+  const totalTime = `${calendar.lessonCount} ca · ${formatStudyDuration(student.totals.totalMinutes)}`
+  page.drawText(totalTime, { x: width - right - 18 - font.widthOfTextAtSize(totalTime, 9), y: 128, size: 9, font, color: muted })
+  const fee = money(student.totals.dueVnd)
+  let feeSize = 28
+  while (font.widthOfTextAtSize(fee, feeSize) > contentWidth - 36) feeSize--
+  page.drawText(fee, { x: left + 18, y: 87, size: feeSize, font, color: accent })
+  if (student.totals.adjustmentsVnd !== 0) page.drawText(`Điều chỉnh tháng: ${money(student.totals.adjustmentsVnd)}`, { x: left + 18, y: 72, size: 8, font, color: muted })
   return document.save()
 }
 

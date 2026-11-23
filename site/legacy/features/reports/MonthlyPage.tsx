@@ -75,7 +75,7 @@ export function MonthlyPage({ gateway, teacherName }: { gateway: ReportsGateway,
       else {
         const response = await fetch('/fonts/NotoSans-Regular.ttf')
         if (!response.ok) throw new Error('Không tải được font tiếng Việt')
-        const bytes = await createPdf(snapshot, selected, teacherName, new Uint8Array(await response.arrayBuffer()))
+        const bytes = await createPdf(snapshot, selected, new Uint8Array(await response.arrayBuffer()))
         download(bytes, filename, 'application/pdf')
       }
     } catch (cause) { setError(cause instanceof Error ? cause.message : 'Không xuất được bảng kê') }
