@@ -1,24 +1,33 @@
 # Bông trên ChatGPT Sites
 
+**Cập nhật Git 07/12/2026:** Ba phiên mã đã push lên [feature/giai-doan-1](https://github.com/TheKienfrvt/teacher-schedule-manager/tree/feature/giai-doan-1): `ab88b60` (nghiệp vụ/D1), `76d5c03` (giao diện/cache API), `dc904af` (Cài đặt). Phiên tài liệu cập nhật hướng dẫn và bằng chứng; chưa phát hành Site mới. Các dòng bên dưới ghi trạng thái lịch sử tại từng mốc triển khai.
+
+**Bổ sung local 07/12/2026:** Mục **Cài đặt** cho nhập tên giáo viên, chọn một trong sáu bảng màu, xem trước và lưu theo tài khoản. Hủy hoặc rời trang bỏ màu chưa lưu. Tên dùng trên ứng dụng và bảng kê Excel. Migration `0003_zippy_titania.sql` thêm bảng `teacher_settings`; chạy `npm run db:migrate:local` tại `site/` trước khi dùng phần lưu. Chưa phát hành lên Site online.
+
 - Site đang chạy: https://bong.cocoa-ape-5096.chatgpt.site
 - Phiên bản đã xuất bản: **9** (23/11/2026), mã nguồn commit `f7f2331d8894cc7eee6fa8381b3b0d77d5836221`.
-- Mã nguồn dễ xem trong dự án này: `site/`. Đây là bản sao của mã đã xuất bản; thư mục triển khai Git nằm ở `.sites/bong/`.
+- Mã nguồn local hiện hành: `site/`; giao diện ở `site/src/web/`. Ngày 06/12/2026 đã tách ba lớp và dọn các thư mục cũ; ngày 07/12 đã push Git theo từng phiên, chưa phát hành Site mới. Checkout cũ `.sites/bong/` đã được sao lưu trước khi xóa, không còn là nơi chỉnh mã.
 - Bản ứng dụng Supabase local cũ đã được gỡ khỏi mã nguồn dự án.
+- Bản local ngày 06/12 đã có cache API theo tài khoản, gộp lượt đọc đang chờ và làm mới dữ liệu theo thao tác. Luồng mẫu **33 → 8 request**, **72/72 test**; [kết quả chi tiết](docs/OPTIMIZATION_API_2026-12-06.md). Chưa phát hành lên URL trên.
 
 ## Xem mã
 
-- `site/app/site-app.tsx`: giao diện chính.
-- `site/legacy/features/students/StudentsPage.tsx`: danh sách học sinh và nhập đơn giá.
-- `site/legacy/features/attendance/AttendancePanel.tsx`: chốt buổi học, giá riêng và điều chỉnh tiền.
-- `site/legacy/features/reports/MonthlyPage.tsx`: học phí tháng, thanh toán và xuất XLSX/PDF từng học sinh.
-- `site/legacy/features/reports/report-export.ts`: xuất XLSX/PDF từ cùng dữ liệu báo cáo.
-- `site/legacy/domain/student-month-calendar.ts`: dựng lịch tháng theo ngày đã học và đúng ID học sinh, dùng chung cho màn hình và file xuất.
-- `site/legacy/domain/study-session-labels.ts`: định dạng tiền đã chốt, thời lượng và giờ Việt Nam của từng ca cho bản xem trước/PDF.
-- `site/legacy/features/reports/StudentMonthCalendar.tsx`: lịch tháng riêng trong bảng kê.
-- `site/legacy/domain/vnd-input.ts`: tự thêm dấu chấm hàng nghìn khi nhập VND.
-- `site/app/api/bong/route.ts`: API của ứng dụng.
-- `site/db/schema.ts`: định nghĩa bảng dữ liệu.
-- `site/drizzle/`: migration 0000–0002, gồm bảng giao dịch và quy tắc lịch cố định.
+- `site/src/web/BongApp.tsx`: giao diện chính.
+- `site/src/web/gateways/site-api.ts`, `bong-api.ts`, `site-session.ts`: cache/gateway theo tài khoản và vòng đời giữa các tab.
+- `site/src/web/features/students/StudentsPage.tsx`: danh sách học sinh và nhập đơn giá.
+- `site/src/web/features/attendance/AttendancePanel.tsx`: chốt buổi học, giá riêng và điều chỉnh tiền.
+- `site/src/web/features/reports/MonthlyPage.tsx`: học phí tháng, thanh toán và xuất XLSX/PDF từng học sinh.
+- `site/src/web/features/reports/report-export.ts`: xuất XLSX/PDF từ cùng dữ liệu báo cáo.
+- `site/src/web/formatting/student-month-calendar.ts`: dựng lịch tháng của riêng học sinh, dùng chung cho màn hình và file xuất.
+- `site/src/web/formatting/study-session-labels.ts`: định dạng tiền đã chốt, thời lượng và giờ Việt Nam của từng ca.
+- `site/src/web/features/reports/StudentMonthCalendar.tsx`: lịch tháng riêng trong bảng kê.
+- `site/src/web/formatting/vnd-input.ts`: tự thêm dấu chấm hàng nghìn khi nhập VND.
+- `site/app/api/bong/route.ts` → `site/src/web/http/bong-handler.ts`: entrypoint và HTTP adapter.
+- `site/src/business/services/`: kiểm tra nghiệp vụ và điều phối các action.
+- `site/src/data-access/d1/bong-repository.ts`: truy vấn SQL và batch, được gắn vào service qua `site/src/composition/bong.ts`.
+- `site/src/data-access/d1/schema.ts`: định nghĩa bảng dữ liệu.
+- `site/src/web/features/settings/SettingsPage.tsx`: Cài đặt; `site/src/web/themes.ts`: sáu bảng màu.
+- `site/drizzle/`: migration 0000–0003, gồm bảng giao dịch, lịch cố định và cài đặt giáo viên.
 - `site/.openai/hosting.json`: mã dự án Sites và binding D1 `DB`.
 
 Muốn xem các file này, mở thư mục `D:\Bong` trong VS Code rồi mở `site/`. Sửa mã local không tự thay đổi Site online; phải xuất bản phiên bản mới.

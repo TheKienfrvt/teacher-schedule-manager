@@ -1,5 +1,44 @@
 # PROGRESS — Nhật ký tiến độ
 
+## Chia phiên Git và push — 07/12/2026
+
+- Theo yêu cầu mới của người dùng, chia thay đổi đang có thành các commit nhỏ và push sau từng phiên; yêu cầu này thay thế việc giữ chưa commit ở các phiên trước. Không triển khai Site trong đợt Git này.
+- Phiên 1 `ab88b60`: tách nghiệp vụ, hợp đồng, D1 repository và composition; bản index tách riêng qua 24/24 test, TypeScript và build.
+- Phiên 2 `76d5c03`: nối giao diện/HTTP ba lớp, bỏ legacy, cache API theo tài khoản; bản index qua 72/72 test, TypeScript và build.
+- Phiên 3 `dc904af`: Cài đặt tên/sáu bảng màu, API/migration/test và hai sửa lỗi từ review; bản index qua 82/82 test, TypeScript/lint/build, lint một warning cũ.
+- Ba phiên mã trên đã push và có tại origin/feature/giai-doan-1; phiên 4 bổ sung tài liệu và hướng dẫn bản nguồn nháp local; ZIP không đưa lên Git. Các bản kiểm tra dùng snapshot index và junction dependencies trong .superpowers/git-push-sessions, không thay working tree đang mở.
+- Lần push đầu với tên nhánh rút gọn đã tới main do cấu hình push.default=upstream và nhánh local theo dõi origin/main. Main đã nhận lịch sử local cũ và phiên 1 đã kiểm thử. Sau khi phát hiện, đã tạo đúng nhánh feature/giai-doan-1 bằng refspec đầy đủ, đổi upstream sang origin/feature/giai-doan-1 và dùng đích rõ ràng cho mọi lần push tiếp theo. Không force-push hoặc viết lại lịch sử main.
+- Database, backups, .superpowers, node_modules và runtime QA được giữ ngoài Git. Không sửa ba migration cũ hoặc dependencies. Các giới hạn UI và năm lỗi nghiệp vụ chưa sửa ở mục Cài đặt bên dưới vẫn được giữ nguyên.
+
+- Bộ duyệt tự động đã chặn push phiên tài liệu khi có ZIP mã nháp vì nội dung archive có thể riêng tư chưa được cấp quyền truyền riêng. Commit tài liệu chưa lên remote được sửa để bỏ ZIP khỏi Git; file local giữ nguyên và được ignore. Code/tài liệu tiếp tục được push; không dùng cách vòng để truyền archive.
+
+## Cài đặt tên giáo viên và bảng màu — 07/12/2026
+
+- Thêm mục Cài đặt trong thanh điều hướng, sửa tên giáo viên và chọn Hồng phấn/Tím lavender/Xanh sage/Xanh biển/Cam đào/Xanh ngọc. Có xem trước, Lưu và Hủy; rời trang bỏ màu chưa lưu. Tên đã lưu dùng cho khu vực tài khoản và Excel; PDF giữ bố cục hiện có.
+- Bổ sung settings.get/settings.update, gateway/cache riêng, service kiểm dữ liệu và D1 repository lọc user_id; cài đặt và audit cùng batch. Audit chỉ ghi tên trường thay đổi, không lưu giá trị tên/màu cá nhân.
+- Migration 0003 chỉ tạo teacher_settings. QA dùng database riêng. Database local gốc không có migration tracking; đã backup SQLite nhất quán vào backups/before-settings-schema-1796649311576.sqlite, kiểm integrity, áp riêng SQL 0003 trong transaction và xác nhận số dòng tám bảng nghiệp vụ không đổi, bảng cài đặt còn rỗng. Không ghi profile thử vào DB gốc, không truy cập production.
+- Kiểm cuối: **82/82 test**, TypeScript exit 0, lint exit 0 với một warning cũ tại smoke-browser.mjs:23, build exit 0 (còn cảnh báo chunk >500 kB và plugin timing). HTTP QA qua auth, expected-user, lưu/đọc cả sáu màu, chống dữ liệu sai; sáu bảng màu qua kiểm tra tương phản >=4,5:1.
+- Review độc lập nêu hai Important, đã sửa bằng test RED→GREEN: chặn báo cáo lấy nhầm tên ChatGPT khi cài đặt chưa tải được; bỏ tên/màu khỏi chi tiết audit đi vào backup nghiệp vụ. Một Minor còn lại: maxLength HTML tính cả khoảng trắng khi dán tên rất dài, có thể cắt tên trước trim.
+- Chưa kiểm tương tác/hình ảnh ở 390px/1440px: browser host không khả dụng, bộ duyệt tự động từ chối điều khiển Chrome đang mở Facebook để tránh nội dung riêng tư không liên quan. Dùng React SSR và HTTP làm bằng chứng riêng, không thay nghiệm thu trình duyệt. Hai tài khoản ChatGPT thật/online vẫn chưa nghiệm thu.
+- Giữ checkout hiện hành và snapshot baseline bằng PowerShell vì phụ thuộc refactor chưa commit; không commit/push/phát hành. Preview QA đã được dừng sau kiểm tra; giữ dữ liệu QA và ledger trong thư mục ignored. Câu hỏi “sửa cả hàm” có bao gồm năm lỗi nghiệp vụ đã nêu vẫn chờ trả lời; đợt này hoàn thiện các hàm của Cài đặt, không tuyên bố năm lỗi đó đã được sửa.
+
+## Dọn thư mục cũ, đổi lớp giao diện thành web — 06/12/2026
+
+- Theo yêu cầu bổ sung, đổi site/src/presentation thành site/src/web; tests/unit/presentation thành tests/unit/web. Cập nhật đầy đủ imports, kiểm tra kiến trúc, scripts và tài liệu.
+- Dọn web, supabase, .sites, node_modules ở gốc, cache .npm-cache, scratch .superpowers và QA/output/cache cũ. Giữ dependencies và DB local của site, Git và tài liệu người dùng.
+- .sites/bong có 10 file mã nháp chưa commit: giữ ZIP mã nguồn ở docs/archive. Toàn bộ mã/Git history/trạng thái local/outputs cũ đã sao lưu thành backups/legacy-workspace-2026-12-06.zip, 1.667 file, 116 MB; xác minh SHA-256 từng file trong ZIP và file nguồn trước khi xóa. backups/ được loại khỏi Git.
+- Bộ duyệt tự động chặn lần xóa đầu vì bản sao lưu chưa đủ; sau khi sao lưu đầy đủ và kiểm chứng, lần xóa lại được chấp thuận và hoàn tất.
+- Sau đổi tên/dọn: 36/36 tests, TypeScript và build qua. Lint exit 0, một warning cũ. Không chạy lại browser smoke. HEAD và index Git giữ nguyên; không push/phát hành.
+
+## Tổ chức ba lớp — 06/12/2026
+
+- Áp dụng kiến trúc trong D:\Prompt\3lop.md vào Bông hiện có; giữ sản phẩm/stack. Sửa trực tiếp local, không commit, push hoặc phát hành.
+- Di chuyển 35 file đang dùng; tách HTTP adapter → bốn nhóm service → D1 repository 47 thao tác có tên. Giữ SQL, quyền user_id, audit batch, tiền và migrations.
+- Baseline 22/22; sau tách lớp 36/36 test, TypeScript và build qua. Lint exit 0, một warning có sẵn tại smoke-browser.mjs:23. Review độc lập không có Critical/Important/Minor.
+- QA dùng database tách biệt đã áp migrations 0000–0002. Smoke API học nhóm/snapshot/bù/sửa tiền, lịch lặp/clear và tháng/thanh toán/quyền đều qua. Chrome headless 1440px/390px qua chọn học sinh, đổi tháng, nhãn giờ/tiền/phút, tải XLSX/PDF một trang với hai bảng kê có buổi học.
+- Cập nhật tài liệu hiện hành; thêm db:migrate:local dùng đúng thư mục drizzle. Không đổi dependency/lockfile; không ghi production hoặc DB local gốc. Hai file kế hoạch 23/11 chưa track được giữ nguyên.
+- Chưa nghiệm thu hai tài khoản ChatGPT thật, điện thoại vật lý, cạnh tranh/tải D1 production. Chi tiết: [TEST_REPORT](../docs/TEST_REPORT.md).
+
 ## PDF học phí một trang và lịch từng ca — 23/11/2026
 
 - Theo yêu cầu mới, PDF chỉ một trang A4 với tiêu đề HỌC PHÍ, tên học sinh, tháng, lịch và tổng học phí; bỏ tên giáo viên khỏi tham số xuất/metadata, bỏ trang chi tiết thứ hai và phần tổng thanh toán cũ. Excel giữ hai sheet Lịch tháng/Bảng kê cùng dữ liệu chi tiết.

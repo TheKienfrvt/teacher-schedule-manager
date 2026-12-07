@@ -1,8 +1,8 @@
 # Bông — luồng xử lý và cơ sở dữ liệu
 
-**Phạm vi:** mã nguồn ChatGPT Sites phiên bản 9, ngày 23/11/2026. Các sơ đồ mô tả cách ứng dụng hiện xử lý dữ liệu; nghiệm thu thao tác bằng hai tài khoản trên Site thật vẫn đang mở.
+**Phạm vi:** luồng chức năng từ ChatGPT Sites phiên bản 9, giữ nguyên khi tách ba lớp local ngày 06/12/2026. Trong các sơ đồ nghiệp vụ dưới đây, API là viết tắt của chuỗi HTTP adapter → business service → D1 repository; xem [kiến trúc ba lớp](ARCHITECTURE.md). Nghiệm thu hai tài khoản trên Site thật vẫn đang mở.
 
-**Nguồn đối chiếu:** [PRD](../.codex/PRD.md), [thiết kế lịch lặp và xóa điểm danh](superpowers/specs/2026-11-16-lich-lap-va-xoa-diem-danh-design.md), [hướng dẫn Site](../SITE.md), [D1 schema](../site/db/schema.ts), [API](../site/app/api/bong/route.ts) và [snapshot báo cáo](../site/legacy/domain/monthly-snapshot.ts). Sơ đồ Supabase trong [ARCHITECTURE.md](../.codex/ARCHITECTURE.md) là tài liệu của giai đoạn cũ; bản hiện tại dùng Sites D1.
+**Nguồn đối chiếu:** [PRD](../.codex/PRD.md), [thiết kế lịch lặp và xóa điểm danh](superpowers/specs/2026-11-16-lich-lap-va-xoa-diem-danh-design.md), [hướng dẫn Site](../SITE.md), [D1 schema](../site/src/data-access/d1/schema.ts), [API](../site/app/api/bong/route.ts) và [snapshot báo cáo](../site/src/business/domain/monthly-snapshot.ts). Bản hiện tại dùng Sites D1.
 
 ## 1. Đăng nhập, học sinh và lịch học
 

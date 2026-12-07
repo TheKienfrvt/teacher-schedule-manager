@@ -2,6 +2,7 @@
 .superpowers/
 .sites/
 /backups/
+/docs/archive/site-draft-2026-12-06.zip
 **/node_modules/
 **/dist/
 **/.env

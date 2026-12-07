@@ -1,6 +1,23 @@
-# vinext-starter
+# Bông — mã nguồn ứng dụng
 
-A clean full-stack starter running on [vinext](https://github.com/cloudflare/vinext), with optional Cloudflare D1 and Drizzle support.
+**Git ngày 07/12/2026:** Đã push các phiên nghiệp vụ/D1, giao diện/cache API và Cài đặt lên [feature/giai-doan-1](https://github.com/TheKienfrvt/teacher-schedule-manager/tree/feature/giai-doan-1). Toàn suite hiện **82/82**, TypeScript/lint/build qua (lint một warning cũ). Mục Cài đặt lưu tên giáo viên và sáu bảng màu theo tài khoản. Đây là cập nhật Git; chưa phát hành phiên bản Site mới.
+
+Bông dùng Next.js/Vinext, React/TypeScript và Cloudflare D1. Mã nguồn local được tổ chức thành `src/web/`, `src/business/`, `src/data-access/`; `src/composition/` gắn các implementation. `app/` giữ entrypoints Next.js. Xem [kiến trúc](../docs/ARCHITECTURE.md) và [kết quả kiểm tra](../docs/TEST_REPORT.md). Các thay đổi đã được push ngày 07/12/2026 lên nhánh feature/giai-doan-1; chưa phát hành Site mới.
+
+Đã thêm cache API trong RAM riêng theo tài khoản (60 giây/100 kết quả), gộp đọc đang chờ và vô hiệu theo thao tác ghi. Kiểm tra **72/72** và số đo Chrome **33 → 8 request** trong cùng luồng; xem [báo cáo tối ưu](../docs/OPTIMIZATION_API_2026-12-06.md). Dữ liệu sửa ở tab khác có thể cũ tối đa TTL khi điều hướng; đăng xuất/đổi tài khoản dùng thông báo giữa các tab và kiểm tra identity phía server.
+
+## Kiểm tra local
+
+Chạy tại thư mục này: `npm test`, `npm run typecheck`, `npm run lint`, `npm run build`. `npm run test:architecture` kiểm riêng ranh giới import. Tests dùng SQLite riêng, không truy cập D1 production. Chỉ thay đổi scripts, không thêm dependencies.
+
+Trước lần đầu dùng UI local, áp migrations vào D1 local:
+
+```powershell
+npm run db:migrate:local
+npm run dev
+```
+
+Đây là database local; không thêm `--remote` khi thử nghiệm. Không tự chạy migration hoặc ghi dữ liệu thử lên Site thật. Các hướng dẫn runtime bên dưới giữ từ bộ khung Sites.
 
 ## Prerequisites
 
@@ -15,7 +32,7 @@ The Sites initializer copies the shared starter and selects managed-linux only w
 
 Run `node <plugin-root>/scripts/configure-execution-profile.mjs` only when the profile is unknown for the current checkout and environment. Profile changes do not alter tracked source or require reinstalling otherwise-valid dependencies; restart an existing preview to use the new selection. Do not commit or upload `.sites-runtime/`.
 
-This starter does not use `wrangler.jsonc`.
+Hosted builds use the Vite configuration rather than `wrangler.jsonc`. `wrangler.local.jsonc` is used only by `db:migrate:local` to locate `drizzle/` and the placeholder local D1 database.
 
 Publish archives outside the source checkout or under its ignored `outputs/` directory. Local `.env*`, `.dev.vars*`, TypeScript build state, and tool runtime directories are ignored; keep the hosting manifest, migrations, and authored scripts in source control.
 
@@ -40,7 +57,7 @@ Local tool usage metrics are disabled by default. Set `WRANGLER_SEND_METRICS=tru
 
 ## Included Shape
 
-- edit site code under `app/`
+- edit Bông screens in `src/web/`, use cases/contracts in `src/business/`, and SQL/schema in `src/data-access/d1/`; keep Next.js entrypoints under `app/`
 - `app/chatgpt-auth.ts` provides optional dispatch-owned ChatGPT sign-in helpers
 - `.openai/hosting.json` declares optional Sites D1 and R2 bindings
 - `vite.config.ts` simulates declared bindings for local development
@@ -49,8 +66,8 @@ Local tool usage metrics are disabled by default. Set `WRANGLER_SEND_METRICS=tru
 - `scripts/connector-preview/` contains the local connector preview Worker and session helpers
 - the remaining `scripts/` files select execution profiles and run installation, development, and builds; the plugin's helpers orchestrate the Sites lifecycle
 - `dist/` contains generated deployment output; `.vinext/`, `.wrangler/`, and `.sites-runtime/` contain ignored local tool state
-- `db/index.ts` reads the D1 binding from the Cloudflare Worker environment
-- `db/schema.ts` starts intentionally empty
+- `src/data-access/d1/database.ts` provides the Drizzle adapter for the D1 binding
+- `src/data-access/d1/schema.ts` declares the Bông tables; `drizzle/` contains existing migrations
 - `@cloudflare/workers-types` provides Worker types; `cloudflare-env.d.ts` declares optional `DB`/`BUCKET` bindings—update these declarations if binding names change
 - `examples/d1/` contains an optional D1 example surface
 - `drizzle.config.ts` supports local migration generation when needed
