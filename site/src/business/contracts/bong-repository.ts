@@ -8,6 +8,8 @@ export const BACKUP_TABLES = ["students", "rate_history", "weekly_rules", "sessi
 export type BackupTable = typeof BACKUP_TABLES[number];
 
 export interface BongRepository {
+  findTeacherSettings(userId: StoreValue): Promise<Row | null>;
+  upsertTeacherSettings(userId: StoreValue, teacherName: StoreValue, themeId: StoreValue, updatedAt: StoreValue): RepositoryWrite;
   commit(operations: RepositoryWrite[]): Promise<unknown>;
   appendAudit(eventId: StoreValue, userId: StoreValue, entityType: StoreValue, entityId: StoreValue, action: StoreValue, detailJson: StoreValue, createdAt: StoreValue): RepositoryWrite;
   findStudent(studentId: StoreValue, userId: StoreValue): Promise<Row | null>;

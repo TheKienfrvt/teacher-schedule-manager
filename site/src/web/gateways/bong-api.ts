@@ -2,11 +2,16 @@ import type { StudentsGateway } from "../../business/contracts/students-gateway.
 import type { SessionsGateway } from "../../business/contracts/sessions-gateway.ts";
 import type { AttendanceGateway } from "../../business/contracts/attendance-gateway.ts";
 import type { ReportsGateway } from "../../business/contracts/reports-gateway.ts";
+import type { SettingsGateway } from "../../business/contracts/settings-gateway.ts";
 import { createSiteApi, type SiteApiOptions } from "./site-api.ts";
 
 export function createSiteGateways(userId: string, options?: SiteApiOptions) {
   const api = createSiteApi(userId, options);
   const { call } = api;
+  const settings: SettingsGateway = {
+    get: () => call("settings.get"),
+    update: (draft) => call("settings.update", draft),
+  };
 
   const students: StudentsGateway = {
     list: () => call("students.list"),
@@ -40,5 +45,5 @@ export function createSiteGateways(userId: string, options?: SiteApiOptions) {
     monthly: (period) => call("reports.monthly", { period }),
     addPayment: (draft) => call("payments.create", draft),
   };
-  return { userId, students, sessions, attendance, reports, api, dispose: api.dispose };
+  return { userId, students, sessions, attendance, reports, settings, api, dispose: api.dispose };
 }

@@ -1,7 +1,21 @@
 :root {
+  --bong-bg: #fff7fa;
+  --bong-surface: #ffffff;
+  --bong-sidebar: #fff0f6;
+  --bong-soft: #f8dce8;
+  --bong-tint: #fff0f6;
+  --bong-border: #eed8e2;
+  --bong-border-strong: #c882a2;
+  --bong-accent: #a04368;
+  --bong-accent-hover: #8c315a;
+  --bong-text: #3d2d37;
+  --bong-muted: #744e60;
+  --bong-strong: #883052;
+  --bong-decor: #d4a7b9;
+  --bong-shadow: rgba(114, 45, 79, .04);
   font-family: 'Segoe UI', Arial, Roboto, sans-serif;
-  color: #3d2d37;
-  background: #fff7fa;
+  color: var(--bong-text);
+  background: var(--bong-bg);
   font-synthesis: none;
   text-rendering: optimizeLegibility;
   -webkit-font-smoothing: antialiased;
@@ -12,4 +26,4 @@ body { margin: 0; min-width: 320px; }
 button, input, select, textarea { font: inherit; }
 button { cursor: pointer; }
 button:disabled { cursor: not-allowed; }
-button:focus-visible, a:focus-visible, input:focus-visible, select:focus-visible, textarea:focus-visible { outline: 3px solid #a04368; outline-offset: 3px; }
+button:focus-visible, a:focus-visible, input:focus-visible, select:focus-visible, textarea:focus-visible { outline: 3px solid var(--bong-accent); outline-offset: 3px; }

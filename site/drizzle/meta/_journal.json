@@ -22,6 +22,13 @@
       "when": 1794797172868,
       "tag": "0002_curious_abomination",
       "breakpoints": true
+    },
+    {
+      "idx": 3,
+      "version": "6",
+      "when": 1796648574801,
+      "tag": "0003_zippy_titania",
+      "breakpoints": true
     }
   ]
 }

@@ -2,6 +2,8 @@
 
 **Trạng thái:** Bản thiết kế nền; giao diện giai đoạn 1 đang được triển khai và kiểm tra · **Nguồn:** [PRD.md](PRD.md)
 
+**Cập nhật 07/12/2026:** Hồng pastel là bảng màu mặc định. Mục **Cài đặt** cho đổi tên giáo viên và chọn Hồng phấn/Tím lavender/Xanh sage/Xanh biển/Cam đào/Xanh ngọc. Bộ màu ở `site/src/web/themes.ts`, áp dụng đồng bộ bằng CSS custom properties. Màu trạng thái giữ ý nghĩa; giữ yêu cầu không animation/transition. Sáu bộ màu có kiểm tra tương phản chữ/nền/nút tối thiểu 4,5:1.
+
 ## 1. Phong cách
 
 Giao diện mang cảm giác **một món quà dành tặng bạn gái**: hồng pastel dịu, mềm mại, dễ thương và ấm áp. Thẻ bo tròn, khoảng trắng thoáng, icon nét tròn và chi tiết trang trí nhỏ tạo nét riêng; giờ học và học phí vẫn phải dễ đọc trên điện thoại. Trang trí dùng tiết chế ở tiêu đề hoặc trạng thái trống, không đặt sát số tiền hay trong biểu mẫu quan trọng. Màu trạng thái luôn đi kèm chữ hoặc biểu tượng. Văn bản dùng tiếng Việt; ngày `dd/mm/yyyy`, giờ 24 giờ, tiền định dạng `100.000đ`.

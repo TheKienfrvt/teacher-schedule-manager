@@ -1,6 +1,7 @@
-type Group = 'students' | 'sessions' | 'attendance' | 'summary' | 'reports'
+type Group = 'students' | 'sessions' | 'attendance' | 'summary' | 'reports' | 'settings'
 
 const readGroups: Record<string, Group> = {
+  'settings.get': 'settings',
   'students.list': 'students',
   'sessions.list': 'sessions',
   'attendance.listForSession': 'attendance',
@@ -8,8 +9,9 @@ const readGroups: Record<string, Group> = {
   'attendance.summary': 'summary',
   'reports.monthly': 'reports',
 }
-const allGroups: Group[] = ['students', 'sessions', 'attendance', 'summary', 'reports']
+const allGroups: Group[] = ['students', 'sessions', 'attendance', 'summary', 'reports', 'settings']
 const writeGroups: Record<string, Group[]> = {
+  'settings.update': ['settings'],
   'students.create': ['students', 'reports'],
   'students.update': ['students', 'reports'],
   'students.addRate': ['students'],

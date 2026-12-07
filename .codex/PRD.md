@@ -9,6 +9,8 @@
 
 **Cập nhật 23/11/2026:** Người dùng xác nhận giữ cách tính hiện tại và hiện tiền cùng thời gian từng ca trên lịch. Mỗi ca trong bản xem trước và PDF có giờ bắt đầu–kết thúc, thời lượng và `chargeVnd` đã chốt; cuối tháng có tổng số ca, tổng thời gian và học phí sau điều chỉnh (`dueVnd`). Khoản điều chỉnh nếu có được ghi riêng. PDF chỉ một trang A4, tiêu đề HỌC PHÍ, tên học sinh và tháng, bỏ tên giáo viên và trang chi tiết thứ hai. Chi tiết đơn giá/thanh toán vẫn có trên màn hình và Excel. Quy định này thay thế mẫu PDF ban đầu trong mục 7.
 
+**Cập nhật 07/12/2026 — Cài đặt:** Giáo viên nhập tên và chọn một trong sáu bảng màu tại mục **Cài đặt**. Tên/màu lưu theo tài khoản; có xem trước, Lưu và Hủy. Tên đã lưu dùng trên màn hình và Excel, PDF giữ đặc tả hiện hành. Không có bước bắt buộc sau đăng nhập. [Thiết kế](../docs/superpowers/specs/2026-12-07-teacher-settings-design.md).
+
 ## 1. Sản phẩm và người dùng
 
 Ứng dụng web giúp **một giáo viên/gia sư** ghi lịch học, xác nhận thời gian đã học, theo dõi học phí từng học sinh theo tháng và tải bảng kê Excel/PDF. Giáo viên thao tác toàn bộ. **Học sinh và phụ huynh không có tài khoản**; giáo viên tự gửi file cho phụ huynh.

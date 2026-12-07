@@ -9,6 +9,8 @@ export function createD1BongRepository(db: D1Database): BongRepository {
     return operation;
   };
   return {
+    findTeacherSettings: (userId) => db.prepare("SELECT teacher_name,theme_id FROM teacher_settings WHERE user_id=?").bind(userId).first<Row>(),
+    upsertTeacherSettings: (userId, teacherName, themeId, updatedAt) => write(db.prepare("INSERT INTO teacher_settings(user_id,teacher_name,theme_id,updated_at) VALUES(?,?,?,?) ON CONFLICT(user_id) DO UPDATE SET teacher_name=excluded.teacher_name,theme_id=excluded.theme_id,updated_at=excluded.updated_at").bind(userId, teacherName, themeId, updatedAt)),
     commit: (operations) => db.batch(operations.map((operation) => {
       const statement = pending.get(operation);
       if (!statement) throw new Error("Write operation belongs to a different repository");

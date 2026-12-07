@@ -3,6 +3,7 @@ import { test } from 'node:test'
 import * as gateways from '../../../src/web/gateways/bong-api.ts'
 
 const reads = [
+  ['settings.get', {}, 'settings'],
   ['students.list', {}, 'students'],
   ['sessions.list', { startAt: '2026-12-01T00:00:00Z', endAt: '2027-01-01T00:00:00Z' }, 'sessions'],
   ['attendance.listForSession', { sessionId: 'lesson' }, 'attendance'],
@@ -11,6 +12,7 @@ const reads = [
   ['reports.monthly', { period: '2026-12' }, 'reports'],
 ]
 const mutations = [
+  ['settings.update', ['settings']],
   ['students.create', ['students', 'reports']],
   ['students.update', ['students', 'reports']],
   ['students.addRate', ['students']],
@@ -43,6 +45,22 @@ function harness() {
   const make = (user = 'account-A', options = {}) => create(user, { fetcher, now: () => clock, ...options })
   return { requests, fetcher, make, setTime: value => { clock = value }, respond: next => { handler = next } }
 }
+
+test('settings share reads and saving preferences refreshes only their own cache', async () => {
+  const h = harness(), api = h.make()
+  h.respond(({ action, data }) => Response.json({ data: action === 'settings.update' ? data : action === 'settings.get' ? { teacherName: 'Cô Ánh', themeId: 'rose' } : [] }))
+  assert.deepEqual(await Promise.all([api.settings.get(), api.settings.get()]), [
+    { teacherName: 'Cô Ánh', themeId: 'rose' }, { teacherName: 'Cô Ánh', themeId: 'rose' },
+  ])
+  await api.students.list()
+  await api.reports.monthly('2026-12')
+  const saved = await api.settings.update({ teacherName: 'Cô Bình', themeId: 'sage' })
+  assert.deepEqual(saved, { teacherName: 'Cô Bình', themeId: 'sage' })
+  await api.settings.get()
+  await api.students.list()
+  await api.reports.monthly('2026-12')
+  assert.deepEqual(h.requests.map(r => r.action), ['settings.get', 'students.list', 'reports.monthly', 'settings.update', 'settings.get'])
+})
 
 test('simultaneous reads share one transport, remain fresh for 60 seconds, and keep periods separate', async () => {
   const h = harness(), api = h.make()

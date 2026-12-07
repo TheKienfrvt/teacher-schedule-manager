@@ -1,5 +1,12 @@
 import { index, integer, sqliteTable, text, uniqueIndex } from "drizzle-orm/sqlite-core";
 
+export const teacherSettings = sqliteTable("teacher_settings", {
+  userId: text("user_id").primaryKey().notNull(),
+  teacherName: text("teacher_name").notNull(),
+  themeId: text("theme_id").notNull(),
+  updatedAt: text("updated_at").notNull(),
+});
+
 export const students = sqliteTable("students", {
   id: text("id").primaryKey(), userId: text("user_id").notNull(),
   name: text("name").notNull(), contact: text("contact"), notes: text("notes"),
