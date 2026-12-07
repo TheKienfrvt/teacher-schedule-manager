@@ -1,6 +1,7 @@
 .npm-cache/
 .superpowers/
 .sites/
+/backups/
 **/node_modules/
 **/dist/
 **/.env
