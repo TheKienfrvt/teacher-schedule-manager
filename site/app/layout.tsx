@@ -1,6 +1,6 @@
 import type { Metadata } from "next";
-import "../legacy/index.css";
-import "../legacy/App.css";
+import "../src/web/styles/index.css";
+import "../src/web/styles/App.css";
 
 export const metadata: Metadata = {
   title: "Bông — Góc dạy học",

@@ -1,6 +1,6 @@
 import { readFileSync, writeFileSync } from 'node:fs'
-import { buildMonthlySnapshot } from '../legacy/domain/monthly-snapshot.ts'
-import { createPdf, createXlsx } from '../legacy/features/reports/report-export.ts'
+import { buildMonthlySnapshot } from '../src/business/domain/monthly-snapshot.ts'
+import { createPdf, createXlsx } from '../src/web/features/reports/report-export.ts'
 
 const snapshot = buildMonthlySnapshot('2026-11', [{ id: 'an', name: 'An Mẫu' }], [
   { id: 'lesson', studentId: 'an', startAt: '2026-11-15T11:00:00.000Z', minutes: 90, rateVndPerHour: 100000, chargeVnd: 150000, mode: 'online', notes: 'Ôn tiếng Việt và toán', makeupForId: null },
